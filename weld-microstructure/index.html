@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0d12" />
+  <script>
+    /* Dark is the default; light only when the visitor chose it with the header toggle. */
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f5f7'); } } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/images/logo/spdm-tech-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/spdm-tech-favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/logo/spdm-tech-icon-180.png">
+  <link href="/assets/css/site.css" rel="stylesheet">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Weld Microstructure and Hardness | SPDM Technologies</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Weld Microstructure and Hardness" />
+<meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="From the thermal cycle of every point to its phases and hardness. Fusion zone, heat-affected zones and base metal of an S355 butt weld, checked against a hardness formula." />
+<meta name="twitter:description" property="og:description" content="From the thermal cycle of every point to its phases and hardness. Fusion zone, heat-affected zones and base metal of an S355 butt weld, checked against a hardness formula." />
+<link rel="canonical" href="https://www.spdm-tech.de/weld-microstructure/" />
+<meta property="og:url" content="https://www.spdm-tech.de/weld-microstructure/" />
+<meta property="og:site_name" content="SPDM Technologies" />
+<meta property="og:image" content="https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg" />
+<meta name="twitter:title" content="Weld Microstructure and Hardness" />
+<meta name="twitter:site" content="@krae_dan" />
+<meta name="twitter:creator" content="@krae_dan" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From the thermal cycle of every point to its phases and hardness. Fusion zone, heat-affected zones and base metal of an S355 butt weld, checked against a hardness formula.","headline":"Weld Microstructure and Hardness","image":"https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/weld-microstructure/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand lockup" href="/" aria-label="SPDM Tech, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+<span class="word"><b>SPDM</b> <i>Tech</i></span></a>
+      <nav class="site-nav" aria-label="Main">
+        
+        <ul>
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/capabilities/" aria-current="true">Capabilities</a></li>
+          
+          <li><a href="/team/">Team</a></li>
+          
+          <li><a href="/about/">About</a></li>
+          
+          <li><a href="/contact/">Contact</a></li>
+          
+          <li><a href="/impressum/">Impressum</a></li>
+          
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode" title="Switch between dark and light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+
+
+<nav class="chapter-bar" aria-label="Chapters of Process simulation">
+  <div class="wrap">
+    <a class="chapter-home" href="/process-simulation/">Process simulation</a>
+    <ol>
+      <li><a href="/weld-thermal/"><span class="mono">1</span> Weld thermal</a></li>
+      <li><a href="/weld-microstructure/" aria-current="page"><span class="mono">2</span> Microstructure and hardness</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chapter 2 · Microstructure and hardness</p>
+      <h1>One pass, five different steels.</h1>
+      <p class="lead">Every point of the plate has its own thermal cycle from <a href="/weld-thermal/">chapter 1</a>: how hot it got and how fast it cooled. From that cycle and the composition of the steel follow the phases that form, and from the phases the hardness.</p>
+      <a class="button" href="/contact/">Talk to us</a>
+    </div>
+    <figure class="board-figure ps-hero">
+      <div class="ps-frame"><img src="/images/weld/weld-zones-1840.webp" srcset="/images/weld/weld-zones-800.webp 800w, /images/weld/weld-zones-1200.webp 1200w, /images/weld/weld-zones-1840.webp 1840w" sizes="(max-width: 960px) 100vw, 640px" alt="The welded plate cut open at the arc start: fusion zone, three heat-affected zones and the base metal, coloured by the highest temperature reached" width="1840" height="760" decoding="async">
+</div>
+      <figcaption>The zones along the whole weld, coloured by the highest temperature each point reached</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block key-figures-block">
+  <div class="wrap">
+    <ul class="credentials">
+      <li><strong>285&nbsp;HV</strong><span>Hardest point of the heat-affected zone, in its coarse-grain part</span></li>
+      <li><strong>300&nbsp;HV</strong><span>Mean hardness of the fusion zone, 86&nbsp;% bainite</span></li>
+      <li><strong>160&nbsp;HV</strong><span>The plate itself, beyond 8&nbsp;mm from the joint line</span></li>
+      <li><strong>-14&nbsp;%</strong><span>Against a published hardness formula (332&nbsp;HV), without any tuning</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="try-it">
+  <div class="wrap">
+    <p class="eyebrow">The result · follow five points</p>
+    <h2 class="title">Five thermocouples, one pass.</h2>
+    <p class="lead mor-lead">Five virtual thermocouples on the top face, halfway along the weld, one in each zone. Move through the 272 computed time steps: the arc passes, each point heats up and cools down, and its phases form on the way.</p>
+    <div class="ps-try">
+      <figure class="mor-chart-figure">
+        <svg class="heat-curve ps-chart" id="ps-cycles" viewBox="0 0 700 420" role="img" aria-label="Temperature against time at the five points, logarithmic time axis"></svg>
+        <p class="mor-legend">Time since the arc started, logarithmic · shaded: 800 → 500&nbsp;°C · dashed: transformation temperatures</p>
+      </figure>
+      <div class="mor-controls">
+        <label class="range"><span>Time: <b class="mono" id="ps-t-v"></b></span><input type="range" id="ps-step" min="0" max="1" step="1" value="0"></label>
+        <button class="button ps-play" type="button" id="ps-play">Play</button>
+        <p class="meaning small" id="ps-what"></p>
+      </div>
+    </div>
+    <div class="ps-table-wrap">
+      <table class="ps-table" id="ps-table">
+        <thead><tr><th>#</th><th>From joint</th><th>Zone</th><th>Now</th><th>Peak</th><th>t8/5</th><th class="ps-bar-col">Phases now</th><th>Final</th></tr></thead>
+        <tbody>
+          <tr style="--p:var(--p1)">
+            <td><span class="ps-num mono">1</span></td>
+            <td class="mono">0 mm</td>
+            <td>fusion zone</td>
+            <td class="mono ps-now"></td>
+            <td class="mono ps-peak"></td>
+            <td class="mono ps-t85"></td>
+            <td class="ps-bar-col"><span class="ps-bar"></span></td>
+            <td class="mono">308 HV</td>
+          </tr>
+          <tr style="--p:var(--p2)">
+            <td><span class="ps-num mono">2</span></td>
+            <td class="mono">6 mm</td>
+            <td>coarse-grain HAZ</td>
+            <td class="mono ps-now"></td>
+            <td class="mono ps-peak"></td>
+            <td class="mono ps-t85"></td>
+            <td class="ps-bar-col"><span class="ps-bar"></span></td>
+            <td class="mono">285 HV</td>
+          </tr>
+          <tr style="--p:var(--p3)">
+            <td><span class="ps-num mono">3</span></td>
+            <td class="mono">7 mm</td>
+            <td>fine-grain HAZ</td>
+            <td class="mono ps-now"></td>
+            <td class="mono ps-peak"></td>
+            <td class="mono ps-t85"></td>
+            <td class="ps-bar-col"><span class="ps-bar"></span></td>
+            <td class="mono">230 HV</td>
+          </tr>
+          <tr style="--p:var(--p4)">
+            <td><span class="ps-num mono">4</span></td>
+            <td class="mono">8 mm</td>
+            <td>intercritical HAZ</td>
+            <td class="mono ps-now"></td>
+            <td class="mono ps-peak"></td>
+            <td class="mono ps-t85"></td>
+            <td class="ps-bar-col"><span class="ps-bar"></span></td>
+            <td class="mono">196 HV</td>
+          </tr>
+          <tr style="--p:var(--p5)">
+            <td><span class="ps-num mono">5</span></td>
+            <td class="mono">10 mm</td>
+            <td>base metal</td>
+            <td class="mono ps-now"></td>
+            <td class="mono ps-peak"></td>
+            <td class="mono ps-t85"></td>
+            <td class="ps-bar-col"><span class="ps-bar"></span></td>
+            <td class="mono">160 HV</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="ps-legend">
+      <li><span class="ps-key" style="background:var(--ph-austenite)"></span>austenite</li>
+      <li><span class="ps-key" style="background:var(--ph-ferrite)"></span>ferrite</li>
+      <li><span class="ps-key" style="background:var(--ph-pearlite)"></span>pearlite</li>
+      <li><span class="ps-key" style="background:var(--ph-bainite)"></span>bainite</li>
+      <li><span class="ps-key" style="background:var(--ph-martensite)"></span>martensite</li>
+      <li><span class="ps-key" style="background:var(--ph-base)"></span>base metal, unchanged</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The section · x = 76&nbsp;mm</p>
+    <h2 class="title">Four zones, four different structures.</h2>
+    <div class="cm-result">
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-section-phases-790.webp" srcset="/images/weld/weld-section-phases-480.webp 480w, /images/weld/weld-section-phases-790.webp 790w" sizes="(max-width: 960px) 100vw, 640px" alt="Cross-section of the weld coloured by phase: bainite in the fusion zone, ferrite at its edge, base metal outside" width="790" height="370" loading="lazy" decoding="async">
+</div>
+        <figcaption>Phases in the section after cooling, half of it mirrored. The three rings mark points 2–4.</figcaption>
+      </figure>
+      <div>
+        <ul class="ps-zone-list">
+          <li style="--z:var(--z4)">
+            <div class="ps-zone-head"><span>Fusion zone</span><b class="mono">300 HV<small> · max 308</small></b></div>
+            <span class="ps-bar"><i style="flex:4;background:var(--ph-ferrite)" title="ferrite 4 %"></i><i style="flex:2;background:var(--ph-pearlite)" title="pearlite 2 %"></i><i style="flex:86;background:var(--ph-bainite)" title="bainite 86 %"></i><i style="flex:8;background:var(--ph-martensite)" title="martensite 8 %"></i></span>
+            <span class="ps-zone-text mono">bainite 86 % · martensite 8 %</span>
+          </li>
+          <li style="--z:var(--z3)">
+            <div class="ps-zone-head"><span>Coarse-grain HAZ</span><b class="mono">264 HV<small> · max 285</small></b></div>
+            <span class="ps-bar"><i style="flex:19;background:var(--ph-ferrite)" title="ferrite 19 %"></i><i style="flex:5;background:var(--ph-pearlite)" title="pearlite 5 %"></i><i style="flex:75;background:var(--ph-bainite)" title="bainite 75 %"></i></span>
+            <span class="ps-zone-text mono">ferrite 19 % · pearlite 5 % · bainite 75 %</span>
+          </li>
+          <li style="--z:var(--z2)">
+            <div class="ps-zone-head"><span>Fine-grain HAZ</span><b class="mono">200 HV<small> · max 230</small></b></div>
+            <span class="ps-bar"><i style="flex:65;background:var(--ph-ferrite)" title="ferrite 65 %"></i><i style="flex:9;background:var(--ph-pearlite)" title="pearlite 9 %"></i><i style="flex:26;background:var(--ph-bainite)" title="bainite 26 %"></i></span>
+            <span class="ps-zone-text mono">ferrite 65 % · pearlite 9 % · bainite 26 %</span>
+          </li>
+          <li style="--z:var(--z1)">
+            <div class="ps-zone-head"><span>Intercritical HAZ</span><b class="mono">175 HV<small> · max 196</small></b></div>
+            <span class="ps-bar"><i style="flex:35;background:var(--ph-ferrite)" title="ferrite 35 %"></i><i style="flex:4;background:var(--ph-pearlite)" title="pearlite 4 %"></i><i style="flex:10;background:var(--ph-bainite)" title="bainite 10 %"></i><i style="flex:51;background:var(--ph-base)" title="base 51 %"></i></span>
+            <span class="ps-zone-text mono">ferrite 35 % · bainite 10 % · unchanged 51 %</span>
+          </li>
+        </ul>
+        <p class="meaning small">Means over the section's grid points in each zone. In the intercritical zone only part of the steel turned into austenite, so half of it stays as it was.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="what-if">
+  <div class="wrap">
+    <p class="eyebrow">What if · faster or slower</p>
+    <h2 class="title">The cooling time decides the hardness.</h2>
+    <p class="lead mor-lead">The coarse-grain zone next to the fusion line, cooled at other rates. A shorter t8/5 (less heat input, a thicker or colder plate) gives martensite and a hard zone; a longer one gives ferrite and pearlite.</p>
+    <div class="overlay-grid mor-try">
+      <figure class="mor-chart-figure">
+        <svg class="heat-curve ps-chart" id="ps-cct" viewBox="0 0 700 380" role="img" aria-label="Hardness of the coarse-grain zone against the cooling time t8/5, logarithmic"></svg>
+        <p class="mor-legend"><span class="sw sw-source"></span>Hardness of the coarse-grain zone · ring: this weld</p>
+      </figure>
+      <div class="mor-controls">
+        <label class="range"><span>Cooling time t8/5: <b class="mono" id="ps-c-v"></b></span><input type="range" id="ps-c" min="0" max="1" step="1" value="0"></label>
+        <dl class="mor-times cm-steady"><dt>Hardness</dt><dd class="mono is-hot" id="ps-c-hv"></dd></dl>
+        <span class="ps-bar ps-bar-big" id="ps-c-bar"></span>
+        <p class="ps-zone-text mono" id="ps-c-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Along the weld</p>
+    <h2 class="title">Hardness from the computed phases.</h2>
+    <figure class="cm-figure ps-wide">
+      <div class="cm-frame ps-frame"><img src="/images/weld/weld-hardness-1220.webp" srcset="/images/weld/weld-hardness-800.webp 800w, /images/weld/weld-hardness-1220.webp 1220w" sizes="(max-width: 1280px) 100vw, 1200px" alt="Hardness on the top face and the end face of the welded plate" width="1220" height="750" loading="lazy" decoding="async">
+</div>
+      <figcaption>Hardness on the top face and the end face; the plate in grey at 160&nbsp;HV. Near the start and the end of the weld it cools faster and gets harder.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="inputs">
+  <div class="wrap">
+    <p class="eyebrow">Inputs · every value has an origin</p>
+    <h2 class="title">The composition decides as much as the cycle.</h2>
+    <p class="lead mor-lead">Without a mill certificate, the composition is a typical one for S355J2. With the certificate of your plates, the same model runs on their real chemistry.</p>
+    <ol class="lineage">
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Chemical composition</strong></div>
+        <ul class="lineage-data mono"><li>C 0.17 · Si 0.25 · Mn 1.4 · Ni 0.05 · Cr 0.05 · Mo 0.02 · Cu 0.05</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Typical S355J2 values, no mill certificate yet</div>
+      </li>
+      <li class="is-source">
+        <div class="lineage-doc"><span class="lineage-kind mono">source</span><strong>Transformation kinetics</strong></div>
+        <ul class="lineage-data mono"><li>published model from the composition</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Ferrite, pearlite and bainite with additivity, martensite below Ms</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Grain size and base metal</strong></div>
+        <ul class="lineage-data mono"><li>ASTM 9 → 3 with the peak · 160 HV</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Coarser grain near the fusion line; the unaffected plate</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap evidence-grid">
+    <div>
+      <p class="eyebrow">The evidence</p>
+      <h2 class="title">Checked against a formula it was not fitted to.</h2>
+      <p class="lead">Welding engineers estimate the maximum hardness from the composition and t8/5. The model stays 8–15&nbsp;% below that formula over the whole range of cooling times, without any tuning.</p>
+    </div>
+    <article class="dossier">
+      <div class="dossier-head mono"><span>Decision dossier</span><span>Microstructure</span></div>
+      <ul class="evidence-list">
+        <li><span>Maximum HAZ hardness against the Düren formula</span><strong class="mono">285 vs 332 HV (-14 %)</strong></li>
+        <li><span>Coarse-grain HAZ at t8/5 3 s and 26 s, against Düren</span><strong class="mono">399 vs 434 · 197 vs 224 HV</strong></li>
+        <li><span>Phase fractions</span><strong class="mono">add up to 1, no austenite left</strong></li>
+        <li><span>Transformation sub-step 2 → 1 K</span><strong class="mono">≤ 0.7 HV</strong></li>
+        <li><span>Coarse against fine grid</span><strong class="mono">hardness within 4.7 %</strong></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="note assumptions">Assumptions: typical S355J2 composition (C 0.17, Si 0.25, Mn 1.4, Ni 0.05, Cr 0.05, Mo 0.02, Cu 0.05&nbsp;%), not from a mill certificate. Austenite grain size from the peak temperature (assumed), base metal 160&nbsp;HV (typical). Transformation temperatures Ae1 715, Ae3 837, Bs 575 and Ms 423&nbsp;°C from the composition, at equilibrium: fast heating shifts Ae1 and Ae3 up in reality. Kinetics and hardness per phase from published models. One pass, no tempering by later passes. The thermal cycles are those of chapter 1, with its assumed heat source.</p>
+  </div>
+</section>
+
+<section class="block chapter-next">
+  <div class="wrap">
+    <a class="chapter-card" href="/process-simulation/">
+      <span class="label">All 2 chapters</span>
+      <strong>Process simulation: from weld parameters to hardness in the heat-affected zone.</strong>
+      <span class="chapter-text">Weld thermal and microstructure on one page, with what comes next.</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
+      <h2>Have a hardness limit for your welds? Let's check it before the procedure test.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+    </div>
+    <a class="button" href="/contact/">Become a pilot partner</a>
+  </div>
+</section>
+
+
+<script>
+(function () {
+  var W = {"plates":"2 × 150 × 75 × 16 mm","thick":16.0,"process":{"voltage":30.0,"current":300.0,"efficiency":0.8,"powerKw":7.2,"speed":5.0,"speedMmMin":300,"heatInput":1.44,"weldLength":130,"weldTime":26,"goldak":{"af":6.0,"ar":12.0,"b":7.0,"c":6.0}},"thermal":{"peak":2520,"fusionHalfWidth":5.9,"fusionDepth":5.6,"t85":8.65,"en2d":9.2,"en3d":7.6,"dTrans":17.6,"devPct":-6,"tEnd":1826,"tempEnd":62,"nodes":69309,"grid":1.0,"dt":0.2,"steps":272,"solveMin":8,"section":76,"liquidus":1500.0,"solidus":1450.0},"across":[{"y":0.0,"peak":2519},{"y":1.0,"peak":2476},{"y":2.0,"peak":2354},{"y":3.0,"peak":2178},{"y":4.0,"peak":1986},{"y":5.0,"peak":1775},{"y":6.0,"peak":1475},{"y":7.0,"peak":1099},{"y":8.0,"peak":824},{"y":9.0,"peak":654},{"y":10.0,"peak":549},{"y":11.0,"peak":476},{"y":12.0,"peak":423},{"y":13.0,"peak":384},{"y":14.0,"peak":354},{"y":15.2,"peak":326},{"y":16.8,"peak":298},{"y":18.8,"peak":271}],"down":[{"depth":16.0,"peak":506},{"depth":15.0,"peak":508},{"depth":14.0,"peak":514},{"depth":13.0,"peak":524},{"depth":12.0,"peak":540},{"depth":11.0,"peak":565},{"depth":10.0,"peak":606},{"depth":9.0,"peak":675},{"depth":8.0,"peak":802},{"depth":7.0,"peak":1020},{"depth":6.0,"peak":1376},{"depth":5.0,"peak":1696},{"depth":4.0,"peak":1934},{"depth":3.0,"peak":2147},{"depth":2.0,"peak":2345},{"depth":1.0,"peak":2483},{"depth":0.0,"peak":2519}],"along":[{"x":13,"t85":3.84},{"x":14,"t85":3.83},{"x":15,"t85":3.92},{"x":16,"t85":4.04},{"x":17,"t85":4.19},{"x":18,"t85":4.34},{"x":19,"t85":4.5},{"x":20,"t85":4.66},{"x":21,"t85":4.83},{"x":22,"t85":5.0},{"x":23,"t85":5.17},{"x":24,"t85":5.34},{"x":25,"t85":5.51},{"x":26,"t85":5.67},{"x":27,"t85":5.84},{"x":28,"t85":6.0},{"x":29,"t85":6.16},{"x":30,"t85":6.31},{"x":31,"t85":6.46},{"x":32,"t85":6.6},{"x":33,"t85":6.74},{"x":34,"t85":6.88},{"x":35,"t85":7.0},{"x":36,"t85":7.12},{"x":37,"t85":7.24},{"x":38,"t85":7.35},{"x":39,"t85":7.45},{"x":40,"t85":7.55},{"x":41,"t85":7.64},{"x":42,"t85":7.73},{"x":43,"t85":7.81},{"x":44,"t85":7.88},{"x":45,"t85":7.95},{"x":46,"t85":8.01},{"x":47,"t85":8.07},{"x":48,"t85":8.13},{"x":49,"t85":8.18},{"x":50,"t85":8.22},{"x":51,"t85":8.27},{"x":52,"t85":8.3},{"x":53,"t85":8.34},{"x":54,"t85":8.37},{"x":55,"t85":8.4},{"x":56,"t85":8.43},{"x":57,"t85":8.45},{"x":58,"t85":8.47},{"x":59,"t85":8.49},{"x":60,"t85":8.51},{"x":61,"t85":8.53},{"x":62,"t85":8.54},{"x":63,"t85":8.56},{"x":64,"t85":8.57},{"x":65,"t85":8.58},{"x":66,"t85":8.59},{"x":67,"t85":8.6},{"x":68,"t85":8.61},{"x":69,"t85":8.62},{"x":70,"t85":8.62},{"x":71,"t85":8.63},{"x":72,"t85":8.63},{"x":73,"t85":8.64},{"x":74,"t85":8.64},{"x":75,"t85":8.65},{"x":76,"t85":8.65},{"x":77,"t85":8.65},{"x":78,"t85":8.65},{"x":79,"t85":8.66},{"x":80,"t85":8.66},{"x":81,"t85":8.66},{"x":82,"t85":8.66},{"x":83,"t85":8.66},{"x":84,"t85":8.67},{"x":85,"t85":8.67},{"x":86,"t85":8.67},{"x":87,"t85":8.67},{"x":88,"t85":8.67},{"x":89,"t85":8.67},{"x":90,"t85":8.67},{"x":91,"t85":8.67},{"x":92,"t85":8.67},{"x":93,"t85":8.67},{"x":94,"t85":8.67},{"x":95,"t85":8.68},{"x":96,"t85":8.68},{"x":97,"t85":8.68},{"x":98,"t85":8.68},{"x":99,"t85":8.67},{"x":100,"t85":8.67},{"x":101,"t85":8.67},{"x":102,"t85":8.67},{"x":103,"t85":8.66},{"x":104,"t85":8.66},{"x":105,"t85":8.65},{"x":106,"t85":8.64},{"x":107,"t85":8.62},{"x":108,"t85":8.6},{"x":109,"t85":8.57},{"x":110,"t85":8.53},{"x":111,"t85":8.47},{"x":112,"t85":8.41},{"x":113,"t85":8.33},{"x":114,"t85":8.23},{"x":115,"t85":8.11},{"x":116,"t85":7.98},{"x":117,"t85":7.82},{"x":118,"t85":7.65},{"x":119,"t85":7.45},{"x":120,"t85":7.24},{"x":121,"t85":7.01},{"x":122,"t85":6.78},{"x":123,"t85":6.53},{"x":124,"t85":6.28},{"x":125,"t85":6.02},{"x":126,"t85":5.77},{"x":127,"t85":5.51},{"x":128,"t85":5.26},{"x":129,"t85":5.01},{"x":130,"t85":4.77},{"x":131,"t85":4.54},{"x":132,"t85":4.31},{"x":133,"t85":4.1},{"x":134,"t85":3.9},{"x":135,"t85":3.71},{"x":136,"t85":3.53},{"x":137,"t85":3.36},{"x":138,"t85":3.21},{"x":139,"t85":3.14}],"checks1":[{"q":"Heat stored + lost against heat put in","v":"closes to < 0.001 %"},{"q":"Cooling time 800 → 500 °C against EN 1011-2 (thin plate)","v":"8.65 s vs 9.2 s"},{"q":"Linear version against CalculiX","v":"peaks within 2 %, t8/5 7.86 vs 7.85 s"},{"q":"Time step halved","v":"peaks ≤ 1.7 %, t8/5 0.5 %"},{"q":"Grid 2 mm → 1 mm","v":"largest change 2.0 %"},{"q":"Melt-pool conductivity ×2 instead of ×4","v":"t8/5 in the HAZ changes 3 %"}],"micro":{"ae1":715,"ae3":837,"ms":423,"bs":575,"hvMax":285,"hvBase":160.0,"dueren":332,"duerenPct":-14,"edges":{"fusion":5.0,"coarse":6.0,"fine":7.0,"inter":8.0},"comp":"C 0.17, Si 0.25, Mn 1.4, Ni 0.05, Cr 0.05, Mo 0.02, Cu 0.05","zones":[{"zone":"fusion zone","nodes":31,"hvMean":300,"hvMax":308,"phases":{"ferrite":4,"pearlite":2,"bainite":86,"martensite":8}},{"zone":"coarse-grain HAZ","nodes":12,"hvMean":264,"hvMax":285,"phases":{"ferrite":19,"pearlite":5,"bainite":75}},{"zone":"fine-grain HAZ","nodes":13,"hvMean":200,"hvMax":230,"phases":{"ferrite":65,"pearlite":9,"bainite":26}},{"zone":"intercritical HAZ","nodes":11,"hvMean":175,"hvMax":196,"phases":{"ferrite":35,"pearlite":4,"bainite":10,"base":51}}]},"probes":[{"y":0,"zone":"fusion zone","peak":2519,"tPeak":14.0,"t8":22.98,"t5":31.16,"t85":8.2,"hv":308,"final":{"ferrite":3.0,"pearlite":1.6,"bainite":85.6,"martensite":9.6,"austenite":0.2,"base":0.0}},{"y":6,"zone":"coarse-grain HAZ","peak":1475,"tPeak":14.8,"t8":20.33,"t5":28.98,"t85":8.6,"hv":285,"final":{"ferrite":7.9,"pearlite":3.1,"bainite":87.8,"martensite":1.2,"austenite":0.0,"base":0.0}},{"y":7,"zone":"fine-grain HAZ","peak":1099,"tPeak":15.2,"t8":19.09,"t5":28.06,"t85":9.0,"hv":230,"final":{"ferrite":44.2,"pearlite":8.3,"bainite":47.5,"martensite":0.0,"austenite":0.0,"base":0.0}},{"y":8,"zone":"intercritical HAZ","peak":824,"tPeak":15.8,"t8":16.8,"t5":26.81,"t85":10.0,"hv":196,"final":{"ferrite":58.3,"pearlite":8.1,"bainite":22.9,"martensite":0.0,"austenite":0.0,"base":10.7}},{"y":10,"zone":"base metal","peak":549,"tPeak":18.0,"t8":null,"t5":null,"t85":null,"hv":160,"final":{"ferrite":0.0,"pearlite":0.0,"bainite":0.0,"martensite":0.0,"austenite":0.0,"base":100.0}}],"cct":{"t85":[1.0,1.31,1.72,2.26,2.96,3.89,5.1,6.69,8.78,11.52,15.12,19.84,26.03,34.16,44.81,58.8,77.15,101.23,132.81,174.26,228.65,300.0],"hv":[436,431,424,414,399,377,347,312,281,258,239,218,197,181,172,168,165,162,160,159,158,158],"frac":[[0,0,3,94,3,0],[0,0,5,92,3,0],[0,0,8,89,3,0],[1,0,14,83,2,0],[1,0,23,73,2,0],[2,1,37,59,2,0],[4,1,54,40,1,0],[7,2,71,20,1,0],[12,3,80,5,0,0],[19,5,76,0,0,0],[30,7,64,0,0,0],[43,9,49,0,0,0],[58,10,32,0,0,0],[71,11,18,0,0,0],[78,12,10,0,0,0],[80,13,7,0,0,0],[80,15,5,0,0,0],[80,17,3,0,0,0],[80,19,1,0,0,0],[80,20,0,0,0,0],[80,20,0,0,0,0],[80,20,0,0,0,0]]},"checks2":[{"q":"Maximum HAZ hardness against the Düren formula","v":"285 vs 332 HV (-14 %)"},{"q":"Coarse-grain HAZ at t8/5 3 s and 26 s, against Düren","v":"399 vs 434 · 197 vs 224 HV"},{"q":"Phase fractions","v":"add up to 1, no austenite left"},{"q":"Transformation sub-step 2 → 1 K","v":"≤ 0.7 HV"},{"q":"Coarse against fine grid","v":"hardness within 4.7 %"}],"inputs":[{"kind":"assumed","document":"Welding process","data":"30 V · 300 A · 300 mm/min","model":"1.44 kJ/mm with the arc efficiency, typical values for one MAG pass"},{"kind":"standard","document":"Arc efficiency","data":"k = 0.8","model":"Share of the arc power that enters the plates"},{"kind":"assumed","document":"Heat-source shape","data":"6 / 12 / 7 / 6 mm","model":"Double-ellipsoid source: front, rear, half width, depth. Not yet calibrated against a macro section"},{"kind":"standard","document":"Thermal properties of the steel","data":"λ(T), c(T), ρ 7850 kg/m³","model":"Temperature-dependent conductivity and heat capacity, with the 735 °C peak of c"},{"kind":"assumed","document":"Melting","data":"270 kJ/kg · 1450–1500 °C · λ ×4","model":"Latent heat and a higher conductivity in the melt pool for the flow it does not model"},{"kind":"standard","document":"Surface","data":"ε 0.7 · film 10 W/m²K (assumed) · 20 °C","model":"Radiation and convection on every free face"},{"kind":"assumed","document":"Chemical composition","data":"C 0.17 · Si 0.25 · Mn 1.4 · Ni 0.05 · Cr 0.05 · Mo 0.02 · Cu 0.05","model":"Typical S355J2 values, no mill certificate yet"},{"kind":"source","document":"Transformation kinetics","data":"published model from the composition","model":"Ferrite, pearlite and bainite with additivity, martensite below Ms"},{"kind":"assumed","document":"Grain size and base metal","data":"ASTM 9 → 3 with the peak · 160 HV","model":"Coarser grain near the fusion line; the unaffected plate"}]}, M = W.micro, PR = W.probes;
+  var ns = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+  var ORDER = ['base', 'austenite', 'ferrite', 'pearlite', 'bainite', 'martensite'];
+  function chart(svg, x0, x1, y0, y1, log, H) {
+    var L = 66, R = 640, B = H - 44, T = 18, lx0 = Math.log(x0), lx1 = Math.log(x1);
+    return {
+      px: function (x) { return L + (log ? (Math.log(Math.max(x, 1e-6)) - lx0) / (lx1 - lx0) : (x - x0) / (x1 - x0)) * (R - L); },
+      py: function (y) { return B - (Math.min(y, y1) - y0) / (y1 - y0) * (B - T); },
+      el: function (name, attrs, text, parent) {
+        var n = document.createElementNS(ns, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (text) n.textContent = text;
+        (parent || svg).appendChild(n); return n;
+      },
+      L: L, R: R, B: B, T: T
+    };
+  }
+  function bar(span, fr) {  // fr: {phase: percent}
+    span.textContent = '';
+    ORDER.forEach(function (ph) {
+      var v = fr[ph] || 0;
+      if (v < 0.3) return;
+      var i = document.createElement('i');
+      i.style.flex = v; i.style.background = 'var(--ph-' + ph + ')'; i.title = ph + ' ' + Math.round(v) + ' %';
+      span.appendChild(i);
+    });
+  }
+
+  // --- five thermocouples (series loaded from assets/data/weld-cycles.json) ---------------------------------------
+  var svg = $('ps-cycles'), c = chart(svg, 8, 2000, 0, 1650, true, 420);
+  c.el('rect', { x: c.L, width: c.R - c.L, y: c.py(800), height: c.py(500) - c.py(800), class: 'ps-band' });
+  [0, 400, 800, 1200, 1600].forEach(function (v) {
+    c.el('line', { x1: c.L, x2: c.R, y1: c.py(v), y2: c.py(v), class: 'grid' });
+    c.el('text', { x: c.L - 10, y: c.py(v) + 4, 'text-anchor': 'end' }, v + ' °C');
+  });
+  [10, 30, 100, 300, 1000].forEach(function (v) { c.el('text', { x: c.px(v), y: c.B + 22, 'text-anchor': 'middle' }, v === 1000 ? '1000 s' : String(v)); });
+  [[W.thermal.liquidus, 'melting'], [M.ae3, 'Ae3'], [M.ae1, 'Ae1'], [M.bs, 'Bs'], [M.ms, 'Ms']].forEach(function (q) {
+    c.el('line', { x1: c.L, x2: c.R, y1: c.py(q[0]), y2: c.py(q[0]), class: 'ps-ref' });
+    c.el('text', { x: c.R + 6, y: c.py(q[0]) + 4, class: 'ps-ref-label' }, q[1] + ' ' + Math.round(q[0]));
+  });
+  var now = c.el('line', { y1: c.T, y2: c.B, class: 'ps-now-line' });
+  var offTop = c.el('text', { x: c.px(17), y: c.T + 4, class: 'ps-ref-label' });
+  var curves = [], dots = [];
+  PR.forEach(function (q, k) {
+    curves.push(c.el('polyline', { class: 'ps-probe', style: 'stroke:var(--p' + (k + 1) + ')' }));
+    dots.push(c.el('circle', { r: 6, class: 'ps-probe-dot', style: 'fill:var(--p' + (k + 1) + ')' }));
+  });
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ps-table tbody tr'));
+  var slider = $('ps-step'), play = $('ps-play'), D = null, i0 = 0, timer = null;
+
+  function what(t) {
+    if (t < 13) return 'The arc approaches the section. The plate is still at room temperature.';
+    if (t < 16) return 'The arc passes: point 1 melts, the others heat up within seconds.';
+    if (t < 35) return 'Cooling through 800 → 500 °C: in these seconds the austenite turns into ferrite and bainite.';
+    if (t < 200) return 'Below ' + Math.round(M.ms) + ' °C (Ms) the rest of the austenite turns into martensite. After that, the structure no longer changes.';
+    return 'The plate cools to room temperature. Five points, five different structures and hardnesses.';
+  }
+  function show() {
+    if (!D) return;
+    var s = +slider.value, t = D.t[s];
+    $('ps-t-v').textContent = (t < 100 ? t.toFixed(1) : Math.round(t)) + ' s';
+    $('ps-what').textContent = what(t);
+    now.setAttribute('x1', c.px(t)); now.setAttribute('x2', c.px(t));
+    PR.forEach(function (q, k) {
+      var pts = [], pk = -1;
+      for (var j = i0; j <= s; j++) { pts.push(c.px(D.t[j]).toFixed(1) + ',' + c.py(D.temp[k][j]).toFixed(1)); }
+      for (var j2 = 0; j2 <= s; j2++) pk = Math.max(pk, D.temp[k][j2]);
+      curves[k].setAttribute('points', pts.join(' '));
+      dots[k].setAttribute('cx', c.px(t)); dots[k].setAttribute('cy', c.py(D.temp[k][s]));
+      dots[k].style.display = D.temp[k][s] > 1650 ? 'none' : '';
+      if (k === 0) { offTop.style.display = pk > 1650 ? '' : 'none'; offTop.textContent = '1 ↑ peak ' + Math.round(pk) + ' °C'; }
+      var r = rows[k], fr = {};
+      r.querySelector('.ps-now').textContent = Math.round(D.temp[k][s]) + ' °C';
+      r.querySelector('.ps-peak').textContent = Math.round(pk) + ' °C';
+      r.querySelector('.ps-t85').textContent = q.t85 === null ? '–' : (t >= q.t5 ? q.t85.toFixed(1) + ' s' : '…');
+      D.phases.forEach(function (ph, n) { fr[ph] = D.frac[k][s][n] / 10; });
+      bar(r.querySelector('.ps-bar'), fr);
+    });
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
+  play.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (+slider.value >= +slider.max) slider.value = slider.min;
+    play.textContent = 'Pause';
+    timer = setInterval(function () {
+      if (+slider.value >= +slider.max) { stop(); return; }
+      slider.value = +slider.value + 1; show();
+    }, 70);
+  });
+  slider.addEventListener('input', function () { stop(); show(); });
+  fetch('/assets/data/weld-cycles.json').then(function (r) { return r.json(); }).then(function (d) {
+    D = d;
+    while (i0 < d.t.length && d.t[i0] < 8) i0++;
+    slider.min = i0; slider.max = d.t.length - 1; slider.value = d.t.length - 1;
+    show();
+  });
+
+  // --- what if: coarse-grain zone against t8/5 -----------------------------------------------------------------
+  var C = W.cct, svg2 = $('ps-cct'), g = chart(svg2, 1, 300, 100, 500, true, 380);
+  [100, 200, 300, 400, 500].forEach(function (v) {
+    g.el('line', { x1: g.L, x2: g.R, y1: g.py(v), y2: g.py(v), class: 'grid' });
+    g.el('text', { x: g.L - 10, y: g.py(v) + 4, 'text-anchor': 'end' }, v + ' HV');
+  });
+  [1, 3, 10, 30, 100, 300].forEach(function (v) { g.el('text', { x: g.px(v), y: g.B + 22, 'text-anchor': 'middle' }, v === 300 ? '300 s' : String(v)); });
+  g.el('polyline', { class: 'curve', points: C.t85.map(function (t, k) { return g.px(t).toFixed(1) + ',' + g.py(C.hv[k]).toFixed(1); }).join(' ') });
+  var cg = PR[1];
+  g.el('circle', { cx: g.px(W.thermal.t85), cy: g.py(cg.hv), r: 10, class: 'ps-ring' });
+  g.el('text', { x: g.px(W.thermal.t85) + 14, y: g.py(cg.hv) - 12 }, 'this weld');
+  var mk = g.el('circle', { r: 7, class: 'marker' });
+  var s2 = $('ps-c'), k0 = 0;
+  C.t85.forEach(function (t, k) { if (Math.abs(Math.log(t / W.thermal.t85)) < Math.abs(Math.log(C.t85[k0] / W.thermal.t85))) k0 = k; });
+  s2.max = C.t85.length - 1; s2.value = k0; s2.setAttribute('value', k0);
+  function show2() {
+    var k = +s2.value, t = C.t85[k], fr = {}, txt = [];
+    ['ferrite', 'pearlite', 'bainite', 'martensite', 'austenite', 'base'].forEach(function (ph, n) { fr[ph] = C.frac[k][n]; });
+    $('ps-c-v').textContent = (t < 10 ? t.toFixed(1) : Math.round(t)) + ' s';
+    $('ps-c-hv').textContent = C.hv[k] + ' HV';
+    bar($('ps-c-bar'), fr);
+    ['martensite', 'bainite', 'ferrite', 'pearlite'].forEach(function (ph) { if (fr[ph] >= 5) txt.push(ph + ' ' + fr[ph] + ' %'); });
+    $('ps-c-text').textContent = txt.join(' · ');
+    mk.setAttribute('cx', g.px(t)); mk.setAttribute('cy', g.py(C.hv[k]));
+  }
+  s2.addEventListener('input', show2);
+  show2();
+})();
+</script>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span class="foot-brand"><svg class="foot-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+Dr.-Ing. Daniel M. Kraetschmer · SPDM Technologies</span>
+      <ul>
+        
+        <li><a href="https://github.com/DanielKraetschmer" rel="noopener">GitHub</a></li>
+        
+        <li><a href="https://x.com/krae_dan" rel="noopener">X</a></li>
+        
+        <li><a href="mailto:daniel.kraetschmer@spdm-tech.de">Email</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <p class="foot-status">SPDM Tech is in its build-up phase. The results shown come from our own demonstration parts and public data. <a href="/about/#where-we-are">Where we are</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle'), meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      function show() { btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
+      show();
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        meta.setAttribute('content', light ? '#f4f5f7' : '#0a0d12');
+        try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0d12" />
+  <script>
+    /* Dark is the default; light only when the visitor chose it with the header toggle. */
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f5f7'); } } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/images/logo/spdm-tech-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/spdm-tech-favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/logo/spdm-tech-icon-180.png">
+  <link href="/assets/css/site.css" rel="stylesheet">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Weld Thermal | SPDM Technologies</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Weld Thermal" />
+<meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="One weld pass on two 16 mm S355 plates with a moving heat source. Melt pool, peak temperatures and the cooling time from 800 to 500 °C, checked against EN 1011-2." />
+<meta name="twitter:description" property="og:description" content="One weld pass on two 16 mm S355 plates with a moving heat source. Melt pool, peak temperatures and the cooling time from 800 to 500 °C, checked against EN 1011-2." />
+<link rel="canonical" href="https://www.spdm-tech.de/weld-thermal/" />
+<meta property="og:url" content="https://www.spdm-tech.de/weld-thermal/" />
+<meta property="og:site_name" content="SPDM Technologies" />
+<meta property="og:image" content="https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg" />
+<meta name="twitter:title" content="Weld Thermal" />
+<meta name="twitter:site" content="@krae_dan" />
+<meta name="twitter:creator" content="@krae_dan" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"One weld pass on two 16 mm S355 plates with a moving heat source. Melt pool, peak temperatures and the cooling time from 800 to 500 °C, checked against EN 1011-2.","headline":"Weld Thermal","image":"https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/weld-thermal/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand lockup" href="/" aria-label="SPDM Tech, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+<span class="word"><b>SPDM</b> <i>Tech</i></span></a>
+      <nav class="site-nav" aria-label="Main">
+        
+        <ul>
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/capabilities/" aria-current="true">Capabilities</a></li>
+          
+          <li><a href="/team/">Team</a></li>
+          
+          <li><a href="/about/">About</a></li>
+          
+          <li><a href="/contact/">Contact</a></li>
+          
+          <li><a href="/impressum/">Impressum</a></li>
+          
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode" title="Switch between dark and light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+
+<nav class="chapter-bar" aria-label="Chapters of Process simulation">
+  <div class="wrap">
+    <a class="chapter-home" href="/process-simulation/">Process simulation</a>
+    <ol>
+      <li><a href="/weld-thermal/" aria-current="page"><span class="mono">1</span> Weld thermal</a></li>
+      <li><a href="/weld-microstructure/"><span class="mono">2</span> Microstructure and hardness</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chapter 1 · Weld thermal</p>
+      <h1>One pass, the temperature in every point.</h1>
+      <p class="lead">A torch moves along the joint of two 16&nbsp;mm S355 plates. The simulation follows the heat into the steel: the melt pool, the highest temperature each point reaches and how fast it cools again. That cooling time decides the microstructure in <a href="/weld-microstructure/">chapter 2</a>.</p>
+      <a class="button" href="/contact/">Talk to us</a>
+    </div>
+    <figure class="board-figure ps-hero">
+      <div class="ps-frame"><img src="/images/weld/weld-heat-1380.webp" srcset="/images/weld/weld-heat-480.webp 480w, /images/weld/weld-heat-900.webp 900w, /images/weld/weld-heat-1380.webp 1380w" sizes="(max-width: 960px) 100vw, 640px" alt="Two steel plates welded by a moving torch; the temperature on the surface trails behind the arc" width="1380" height="815" decoding="async">
+</div>
+      <figcaption>7.2&nbsp;kW at 300&nbsp;mm/min, 1.44&nbsp;kJ/mm: the temperature on every surface, white above the melting point</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block key-figures-block">
+  <div class="wrap">
+    <ul class="credentials">
+      <li><strong>2520&nbsp;°C</strong><span>Hottest point, in the melt pool under the arc</span></li>
+      <li><strong>12&nbsp;×&nbsp;5.6&nbsp;mm</strong><span>Width and depth of the molten zone</span></li>
+      <li><strong>8.65&nbsp;s</strong><span>From 800 to 500&nbsp;°C next to the fusion line; EN 1011-2 gives 9.2&nbsp;s</span></li>
+      <li><strong>62&nbsp;°C</strong><span>Warmest point 30&nbsp;minutes after the arc stops</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The section · x = 76&nbsp;mm</p>
+    <h2 class="title">The highest temperature each point ever saw.</h2>
+    <p class="lead mor-lead">Halfway along the weld, across the top face. Where the curve crosses a transformation temperature, the steel changes for good: these crossings are the zone boundaries of chapter 2.</p>
+    <div class="cm-result">
+      <figure class="cm-figure">
+        <svg class="heat-curve ps-chart" id="ps-across" viewBox="0 0 700 400" role="img" aria-label="Peak temperature against distance from the joint line, top face of the section"></svg>
+        <p class="mor-legend"><span class="sw sw-source"></span>Peak temperature, top face · dashed: temperatures where the steel changes</p>
+      </figure>
+      <div>
+        <ul class="ps-zones">
+          <li style="--z:var(--z4)"><span>Fusion zone</span><b class="mono">0–5 mm · above 1500 °C</b></li>
+          <li style="--z:var(--z3)"><span>Coarse-grain HAZ</span><b class="mono">to 6 mm · above 1100 °C</b></li>
+          <li style="--z:var(--z2)"><span>Fine-grain HAZ</span><b class="mono">to 7 mm · above Ae3 837 °C</b></li>
+          <li style="--z:var(--z1)"><span>Intercritical HAZ</span><b class="mono">to 8 mm · above Ae1 715 °C</b></li>
+          <li style="--z:var(--z0)"><span>Base metal</span><b class="mono">beyond · below Ae1</b></li>
+        </ul>
+        <p class="meaning small">The heat-affected zone is only about 3&nbsp;mm wide on the surface: the grid of the model is 1&nbsp;mm, so the zone edges are read to the nearest millimetre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Cooling time t8/5 · against the standard</p>
+    <h2 class="title">8.65&nbsp;s from the model. 9.2&nbsp;s from EN 1011-2.</h2>
+    <p class="lead mor-lead">Welding standards judge a procedure by the time the heat-affected zone takes to cool from 800 to 500&nbsp;°C. EN 1011-2 has a formula for it. The model computes it at every point along the weld.</p>
+    <div class="cm-result">
+      <figure class="cm-figure">
+        <svg class="heat-curve ps-chart" id="ps-along" viewBox="0 0 700 400" role="img" aria-label="Cooling time from 800 to 500 °C along the weld, next to the fusion line, with the two values of EN 1011-2"></svg>
+        <p class="mor-legend"><span class="sw sw-source"></span>t8/5 next to the fusion line, along the weld <span class="sw sw-model"></span>EN 1011-2, thin plate (2D) <span class="sw ps-sw-muted"></span>thick plate (3D)</p>
+      </figure>
+      <div>
+        <dl class="mor-times cm-steady">
+          <dt>Model, x = 76&nbsp;mm</dt><dd class="mono is-hot">8.65 s</dd>
+          <dt>EN 1011-2, thin plate</dt><dd class="mono is-data">9.2 s</dd>
+          <dt>EN 1011-2, thick plate</dt><dd class="mono">7.6 s</dd>
+        </dl>
+        <p class="meaning small">Below a transition thickness of 17.6&nbsp;mm the standard uses the thin-plate formula, so for 16&nbsp;mm it predicts 9.2&nbsp;s; the model is 6&nbsp;% shorter, between the two formulas. Near the start and the end of the weld the plate around the arc is colder and t8/5 drops to about 3&nbsp;s: the formula cannot show this, the model can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="inputs">
+  <div class="wrap">
+    <p class="eyebrow">Inputs · every value has an origin</p>
+    <h2 class="title">What is standard, and what is assumed.</h2>
+    <p class="lead mor-lead">There was no real weld to start from, so the process values are typical ones. With a welding procedure and a macro section of a real weld, the heat source is calibrated instead.</p>
+    <ol class="lineage">
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Welding process</strong></div>
+        <ul class="lineage-data mono"><li>30 V · 300 A · 300 mm/min</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> 1.44 kJ/mm with the arc efficiency, typical values for one MAG pass</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Arc efficiency</strong></div>
+        <ul class="lineage-data mono"><li>k = 0.8</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Share of the arc power that enters the plates</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Heat-source shape</strong></div>
+        <ul class="lineage-data mono"><li>6 / 12 / 7 / 6 mm</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Double-ellipsoid source: front, rear, half width, depth. Not yet calibrated against a macro section</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Thermal properties of the steel</strong></div>
+        <ul class="lineage-data mono"><li>λ(T), c(T), ρ 7850 kg/m³</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Temperature-dependent conductivity and heat capacity, with the 735 °C peak of c</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Melting</strong></div>
+        <ul class="lineage-data mono"><li>270 kJ/kg · 1450–1500 °C · λ ×4</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Latent heat and a higher conductivity in the melt pool for the flow it does not model</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Surface</strong></div>
+        <ul class="lineage-data mono"><li>ε 0.7 · film 10 W/m²K (assumed) · 20 °C</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Radiation and convection on every free face</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="title">Three steps, each one a script you can rerun.</h2>
+    <ol class="steps ps-steps">
+      <li>
+        <p class="label">1 · Model</p>
+        <h3>Half the joint, 1&nbsp;mm grid at the weld</h3>
+        <p>69&#8239;309 points. The joint line is a plane of symmetry, so one plate stands for both.</p>
+      </li>
+      <li>
+        <p class="label">2 · Heat source</p>
+        <h3>A double ellipsoid that moves</h3>
+        <p>7.2&nbsp;kW spread over the arc's footprint, 130&nbsp;mm in 26&nbsp;s, then 30&nbsp;minutes of cooling in air.</p>
+      </li>
+      <li>
+        <p class="label">3 · Solve</p>
+        <h3>Melting and properties that change with temperature</h3>
+        <p>272 time steps from 0.2&nbsp;s, about 8&nbsp;minutes. The temperature of every point at every step is stored for chapter 2.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap evidence-grid">
+    <div>
+      <p class="eyebrow">The evidence</p>
+      <h2 class="title">Every number comes with its check.</h2>
+      <p class="lead">The energy has to add up, an independent solver has to agree, and a finer grid or a shorter time step must not change the answer.</p>
+    </div>
+    <article class="dossier">
+      <div class="dossier-head mono"><span>Decision dossier</span><span>Weld thermal</span></div>
+      <ul class="evidence-list">
+        <li><span>Heat stored + lost against heat put in</span><strong class="mono">closes to < 0.001 %</strong></li>
+        <li><span>Cooling time 800 → 500 °C against EN 1011-2 (thin plate)</span><strong class="mono">8.65 s vs 9.2 s</strong></li>
+        <li><span>Linear version against CalculiX</span><strong class="mono">peaks within 2 %, t8/5 7.86 vs 7.85 s</strong></li>
+        <li><span>Time step halved</span><strong class="mono">peaks ≤ 1.7 %, t8/5 0.5 %</strong></li>
+        <li><span>Grid 2 mm → 1 mm</span><strong class="mono">largest change 2.0 %</strong></li>
+        <li><span>Melt-pool conductivity ×2 instead of ×4</span><strong class="mono">t8/5 in the HAZ changes 3 %</strong></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="note assumptions">Assumptions: one MAG pass with 30&nbsp;V, 300&nbsp;A and 300&nbsp;mm/min (typical values), arc efficiency 0.8 (standard), double-ellipsoid heat source 6/12/7/6&nbsp;mm (assumed, not calibrated), power ramped up over the first second. Thermal properties of the steel from the standard for steel structures in fire, latent heat and the higher conductivity of the melt pool assumed. Butt joint without groove or filler metal. Convection 10&nbsp;W/m²K (assumed), emissivity 0.7 (standard), 20&nbsp;°C around. The melt-pool peak depends on the melt-pool conductivity; the heat-affected zone hardly does (3&nbsp;%).</p>
+  </div>
+</section>
+
+<section class="block chapter-next">
+  <div class="wrap">
+    <a class="chapter-card" href="/weld-microstructure/">
+      <span class="label">Next chapter · 2 of 2</span>
+      <strong>Microstructure and hardness: One pass, five different steels.</strong>
+      <span class="chapter-text">From every point's thermal cycle to its phases and hardness. Fusion zone, three heat-affected zones and the unchanged plate.</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
+      <h2>Have a welding procedure to check before the first trial? Let's simulate it.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+    </div>
+    <a class="button" href="/contact/">Become a pilot partner</a>
+  </div>
+</section>
+
+
+<script>
+(function () {
+  var W = {"plates":"2 × 150 × 75 × 16 mm","thick":16.0,"process":{"voltage":30.0,"current":300.0,"efficiency":0.8,"powerKw":7.2,"speed":5.0,"speedMmMin":300,"heatInput":1.44,"weldLength":130,"weldTime":26,"goldak":{"af":6.0,"ar":12.0,"b":7.0,"c":6.0}},"thermal":{"peak":2520,"fusionHalfWidth":5.9,"fusionDepth":5.6,"t85":8.65,"en2d":9.2,"en3d":7.6,"dTrans":17.6,"devPct":-6,"tEnd":1826,"tempEnd":62,"nodes":69309,"grid":1.0,"dt":0.2,"steps":272,"solveMin":8,"section":76,"liquidus":1500.0,"solidus":1450.0},"across":[{"y":0.0,"peak":2519},{"y":1.0,"peak":2476},{"y":2.0,"peak":2354},{"y":3.0,"peak":2178},{"y":4.0,"peak":1986},{"y":5.0,"peak":1775},{"y":6.0,"peak":1475},{"y":7.0,"peak":1099},{"y":8.0,"peak":824},{"y":9.0,"peak":654},{"y":10.0,"peak":549},{"y":11.0,"peak":476},{"y":12.0,"peak":423},{"y":13.0,"peak":384},{"y":14.0,"peak":354},{"y":15.2,"peak":326},{"y":16.8,"peak":298},{"y":18.8,"peak":271}],"down":[{"depth":16.0,"peak":506},{"depth":15.0,"peak":508},{"depth":14.0,"peak":514},{"depth":13.0,"peak":524},{"depth":12.0,"peak":540},{"depth":11.0,"peak":565},{"depth":10.0,"peak":606},{"depth":9.0,"peak":675},{"depth":8.0,"peak":802},{"depth":7.0,"peak":1020},{"depth":6.0,"peak":1376},{"depth":5.0,"peak":1696},{"depth":4.0,"peak":1934},{"depth":3.0,"peak":2147},{"depth":2.0,"peak":2345},{"depth":1.0,"peak":2483},{"depth":0.0,"peak":2519}],"along":[{"x":13,"t85":3.84},{"x":14,"t85":3.83},{"x":15,"t85":3.92},{"x":16,"t85":4.04},{"x":17,"t85":4.19},{"x":18,"t85":4.34},{"x":19,"t85":4.5},{"x":20,"t85":4.66},{"x":21,"t85":4.83},{"x":22,"t85":5.0},{"x":23,"t85":5.17},{"x":24,"t85":5.34},{"x":25,"t85":5.51},{"x":26,"t85":5.67},{"x":27,"t85":5.84},{"x":28,"t85":6.0},{"x":29,"t85":6.16},{"x":30,"t85":6.31},{"x":31,"t85":6.46},{"x":32,"t85":6.6},{"x":33,"t85":6.74},{"x":34,"t85":6.88},{"x":35,"t85":7.0},{"x":36,"t85":7.12},{"x":37,"t85":7.24},{"x":38,"t85":7.35},{"x":39,"t85":7.45},{"x":40,"t85":7.55},{"x":41,"t85":7.64},{"x":42,"t85":7.73},{"x":43,"t85":7.81},{"x":44,"t85":7.88},{"x":45,"t85":7.95},{"x":46,"t85":8.01},{"x":47,"t85":8.07},{"x":48,"t85":8.13},{"x":49,"t85":8.18},{"x":50,"t85":8.22},{"x":51,"t85":8.27},{"x":52,"t85":8.3},{"x":53,"t85":8.34},{"x":54,"t85":8.37},{"x":55,"t85":8.4},{"x":56,"t85":8.43},{"x":57,"t85":8.45},{"x":58,"t85":8.47},{"x":59,"t85":8.49},{"x":60,"t85":8.51},{"x":61,"t85":8.53},{"x":62,"t85":8.54},{"x":63,"t85":8.56},{"x":64,"t85":8.57},{"x":65,"t85":8.58},{"x":66,"t85":8.59},{"x":67,"t85":8.6},{"x":68,"t85":8.61},{"x":69,"t85":8.62},{"x":70,"t85":8.62},{"x":71,"t85":8.63},{"x":72,"t85":8.63},{"x":73,"t85":8.64},{"x":74,"t85":8.64},{"x":75,"t85":8.65},{"x":76,"t85":8.65},{"x":77,"t85":8.65},{"x":78,"t85":8.65},{"x":79,"t85":8.66},{"x":80,"t85":8.66},{"x":81,"t85":8.66},{"x":82,"t85":8.66},{"x":83,"t85":8.66},{"x":84,"t85":8.67},{"x":85,"t85":8.67},{"x":86,"t85":8.67},{"x":87,"t85":8.67},{"x":88,"t85":8.67},{"x":89,"t85":8.67},{"x":90,"t85":8.67},{"x":91,"t85":8.67},{"x":92,"t85":8.67},{"x":93,"t85":8.67},{"x":94,"t85":8.67},{"x":95,"t85":8.68},{"x":96,"t85":8.68},{"x":97,"t85":8.68},{"x":98,"t85":8.68},{"x":99,"t85":8.67},{"x":100,"t85":8.67},{"x":101,"t85":8.67},{"x":102,"t85":8.67},{"x":103,"t85":8.66},{"x":104,"t85":8.66},{"x":105,"t85":8.65},{"x":106,"t85":8.64},{"x":107,"t85":8.62},{"x":108,"t85":8.6},{"x":109,"t85":8.57},{"x":110,"t85":8.53},{"x":111,"t85":8.47},{"x":112,"t85":8.41},{"x":113,"t85":8.33},{"x":114,"t85":8.23},{"x":115,"t85":8.11},{"x":116,"t85":7.98},{"x":117,"t85":7.82},{"x":118,"t85":7.65},{"x":119,"t85":7.45},{"x":120,"t85":7.24},{"x":121,"t85":7.01},{"x":122,"t85":6.78},{"x":123,"t85":6.53},{"x":124,"t85":6.28},{"x":125,"t85":6.02},{"x":126,"t85":5.77},{"x":127,"t85":5.51},{"x":128,"t85":5.26},{"x":129,"t85":5.01},{"x":130,"t85":4.77},{"x":131,"t85":4.54},{"x":132,"t85":4.31},{"x":133,"t85":4.1},{"x":134,"t85":3.9},{"x":135,"t85":3.71},{"x":136,"t85":3.53},{"x":137,"t85":3.36},{"x":138,"t85":3.21},{"x":139,"t85":3.14}],"checks1":[{"q":"Heat stored + lost against heat put in","v":"closes to < 0.001 %"},{"q":"Cooling time 800 → 500 °C against EN 1011-2 (thin plate)","v":"8.65 s vs 9.2 s"},{"q":"Linear version against CalculiX","v":"peaks within 2 %, t8/5 7.86 vs 7.85 s"},{"q":"Time step halved","v":"peaks ≤ 1.7 %, t8/5 0.5 %"},{"q":"Grid 2 mm → 1 mm","v":"largest change 2.0 %"},{"q":"Melt-pool conductivity ×2 instead of ×4","v":"t8/5 in the HAZ changes 3 %"}],"micro":{"ae1":715,"ae3":837,"ms":423,"bs":575,"hvMax":285,"hvBase":160.0,"dueren":332,"duerenPct":-14,"edges":{"fusion":5.0,"coarse":6.0,"fine":7.0,"inter":8.0},"comp":"C 0.17, Si 0.25, Mn 1.4, Ni 0.05, Cr 0.05, Mo 0.02, Cu 0.05","zones":[{"zone":"fusion zone","nodes":31,"hvMean":300,"hvMax":308,"phases":{"ferrite":4,"pearlite":2,"bainite":86,"martensite":8}},{"zone":"coarse-grain HAZ","nodes":12,"hvMean":264,"hvMax":285,"phases":{"ferrite":19,"pearlite":5,"bainite":75}},{"zone":"fine-grain HAZ","nodes":13,"hvMean":200,"hvMax":230,"phases":{"ferrite":65,"pearlite":9,"bainite":26}},{"zone":"intercritical HAZ","nodes":11,"hvMean":175,"hvMax":196,"phases":{"ferrite":35,"pearlite":4,"bainite":10,"base":51}}]},"probes":[{"y":0,"zone":"fusion zone","peak":2519,"tPeak":14.0,"t8":22.98,"t5":31.16,"t85":8.2,"hv":308,"final":{"ferrite":3.0,"pearlite":1.6,"bainite":85.6,"martensite":9.6,"austenite":0.2,"base":0.0}},{"y":6,"zone":"coarse-grain HAZ","peak":1475,"tPeak":14.8,"t8":20.33,"t5":28.98,"t85":8.6,"hv":285,"final":{"ferrite":7.9,"pearlite":3.1,"bainite":87.8,"martensite":1.2,"austenite":0.0,"base":0.0}},{"y":7,"zone":"fine-grain HAZ","peak":1099,"tPeak":15.2,"t8":19.09,"t5":28.06,"t85":9.0,"hv":230,"final":{"ferrite":44.2,"pearlite":8.3,"bainite":47.5,"martensite":0.0,"austenite":0.0,"base":0.0}},{"y":8,"zone":"intercritical HAZ","peak":824,"tPeak":15.8,"t8":16.8,"t5":26.81,"t85":10.0,"hv":196,"final":{"ferrite":58.3,"pearlite":8.1,"bainite":22.9,"martensite":0.0,"austenite":0.0,"base":10.7}},{"y":10,"zone":"base metal","peak":549,"tPeak":18.0,"t8":null,"t5":null,"t85":null,"hv":160,"final":{"ferrite":0.0,"pearlite":0.0,"bainite":0.0,"martensite":0.0,"austenite":0.0,"base":100.0}}],"cct":{"t85":[1.0,1.31,1.72,2.26,2.96,3.89,5.1,6.69,8.78,11.52,15.12,19.84,26.03,34.16,44.81,58.8,77.15,101.23,132.81,174.26,228.65,300.0],"hv":[436,431,424,414,399,377,347,312,281,258,239,218,197,181,172,168,165,162,160,159,158,158],"frac":[[0,0,3,94,3,0],[0,0,5,92,3,0],[0,0,8,89,3,0],[1,0,14,83,2,0],[1,0,23,73,2,0],[2,1,37,59,2,0],[4,1,54,40,1,0],[7,2,71,20,1,0],[12,3,80,5,0,0],[19,5,76,0,0,0],[30,7,64,0,0,0],[43,9,49,0,0,0],[58,10,32,0,0,0],[71,11,18,0,0,0],[78,12,10,0,0,0],[80,13,7,0,0,0],[80,15,5,0,0,0],[80,17,3,0,0,0],[80,19,1,0,0,0],[80,20,0,0,0,0],[80,20,0,0,0,0],[80,20,0,0,0,0]]},"checks2":[{"q":"Maximum HAZ hardness against the Düren formula","v":"285 vs 332 HV (-14 %)"},{"q":"Coarse-grain HAZ at t8/5 3 s and 26 s, against Düren","v":"399 vs 434 · 197 vs 224 HV"},{"q":"Phase fractions","v":"add up to 1, no austenite left"},{"q":"Transformation sub-step 2 → 1 K","v":"≤ 0.7 HV"},{"q":"Coarse against fine grid","v":"hardness within 4.7 %"}],"inputs":[{"kind":"assumed","document":"Welding process","data":"30 V · 300 A · 300 mm/min","model":"1.44 kJ/mm with the arc efficiency, typical values for one MAG pass"},{"kind":"standard","document":"Arc efficiency","data":"k = 0.8","model":"Share of the arc power that enters the plates"},{"kind":"assumed","document":"Heat-source shape","data":"6 / 12 / 7 / 6 mm","model":"Double-ellipsoid source: front, rear, half width, depth. Not yet calibrated against a macro section"},{"kind":"standard","document":"Thermal properties of the steel","data":"λ(T), c(T), ρ 7850 kg/m³","model":"Temperature-dependent conductivity and heat capacity, with the 735 °C peak of c"},{"kind":"assumed","document":"Melting","data":"270 kJ/kg · 1450–1500 °C · λ ×4","model":"Latent heat and a higher conductivity in the melt pool for the flow it does not model"},{"kind":"standard","document":"Surface","data":"ε 0.7 · film 10 W/m²K (assumed) · 20 °C","model":"Radiation and convection on every free face"},{"kind":"assumed","document":"Chemical composition","data":"C 0.17 · Si 0.25 · Mn 1.4 · Ni 0.05 · Cr 0.05 · Mo 0.02 · Cu 0.05","model":"Typical S355J2 values, no mill certificate yet"},{"kind":"source","document":"Transformation kinetics","data":"published model from the composition","model":"Ferrite, pearlite and bainite with additivity, martensite below Ms"},{"kind":"assumed","document":"Grain size and base metal","data":"ASTM 9 → 3 with the peak · 160 HV","model":"Coarser grain near the fusion line; the unaffected plate"}]}, M = W.micro, TH = W.thermal;
+  var ns = 'http://www.w3.org/2000/svg';
+  function chart(id, x0, x1, y0, y1) {
+    var svg = document.getElementById(id), L = 66, R = 684, B = 340, T = 20;
+    var c = {
+      px: function (x) { return L + (x - x0) / (x1 - x0) * (R - L); },
+      py: function (y) { return B - (y - y0) / (y1 - y0) * (B - T); },
+      el: function (name, attrs, text) {
+        var n = document.createElementNS(ns, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (text) n.textContent = text;
+        svg.appendChild(n); return n;
+      },
+      L: L, R: R, B: B, T: T
+    };
+    return c;
+  }
+  function line(c, pts, cls) {
+    return c.el('polyline', { points: pts.map(function (q) { return c.px(q[0]).toFixed(1) + ',' + c.py(q[1]).toFixed(1); }).join(' '), class: cls });
+  }
+
+  // peak temperature across the joint
+  var a = chart('ps-across', 0, 20, 0, 2700);
+  [0, 500, 1000, 1500, 2000, 2500].forEach(function (v) {
+    a.el('line', { x1: a.L, x2: a.R, y1: a.py(v), y2: a.py(v), class: 'grid' });
+    a.el('text', { x: a.L - 10, y: a.py(v) + 4, 'text-anchor': 'end' }, v + ' °C');
+  });
+  [0, 5, 10, 15, 20].forEach(function (v) { a.el('text', { x: a.px(v), y: a.B + 24, 'text-anchor': v === 20 ? 'end' : 'middle' }, v === 20 ? '20 mm' : String(v)); });
+  [[TH.liquidus, 'melting', -6], [1100, 'coarse grain', -6], [M.ae3, 'Ae3', -6], [M.ae1, 'Ae1', 14]].forEach(function (q) {
+    a.el('line', { x1: a.L, x2: a.R, y1: a.py(q[0]), y2: a.py(q[0]), class: 'ps-ref' });
+    a.el('text', { x: a.R - 4, y: a.py(q[0]) + q[2], 'text-anchor': 'end', class: 'ps-ref-label' }, q[1] + ' ' + Math.round(q[0]));
+  });
+  var edges = [0, M.edges.fusion, M.edges.coarse, M.edges.fine, M.edges.inter, 20];
+  for (var z = 0; z < 5; z++) {
+    a.el('rect', { x: a.px(edges[z]), y: a.B - 8, width: a.px(edges[z + 1]) - a.px(edges[z]) - 1, height: 8, class: 'ps-zone ps-zone-' + (4 - z) });
+  }
+  line(a, W.across.map(function (q) { return [q.y, q.peak]; }), 'curve');
+  a.el('text', { x: a.L + 4, y: a.B + 44 }, 'distance from the joint line');
+
+  // t8/5 along the weld
+  var b = chart('ps-along', 0, 150, 0, 12);
+  [0, 3, 6, 9, 12].forEach(function (v) {
+    b.el('line', { x1: b.L, x2: b.R, y1: b.py(v), y2: b.py(v), class: 'grid' });
+    b.el('text', { x: b.L - 10, y: b.py(v) + 4, 'text-anchor': 'end' }, v + ' s');
+  });
+  [0, 50, 100, 150].forEach(function (v) { b.el('text', { x: b.px(v), y: b.B + 24, 'text-anchor': v === 150 ? 'end' : 'middle' }, v === 150 ? '150 mm' : String(v)); });
+  b.el('line', { x1: b.L, x2: b.R, y1: b.py(TH.en2d), y2: b.py(TH.en2d), class: 'ps-en2d' });
+  b.el('line', { x1: b.L, x2: b.R, y1: b.py(TH.en3d), y2: b.py(TH.en3d), class: 'ps-en3d' });
+  b.el('line', { x1: b.px(10), x2: b.px(140), y1: b.B, y2: b.B, class: 'ps-arc' });
+  b.el('text', { x: b.px(75), y: b.B - 10, 'text-anchor': 'middle' }, 'arc on from x = 10 to 140 mm');
+  line(b, W.along.map(function (q) { return [q.x, q.t85]; }), 'curve');
+  b.el('circle', { cx: b.px(TH.section), cy: b.py(TH.t85), r: 7, class: 'marker' });
+  b.el('text', { x: b.px(TH.section), y: b.py(TH.t85) - 36, 'text-anchor': 'middle' }, 'section x = ' + TH.section + ' mm');
+  b.el('text', { x: b.L + 4, y: b.B + 44 }, 'position along the weld');
+})();
+</script>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span class="foot-brand"><svg class="foot-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+Dr.-Ing. Daniel M. Kraetschmer · SPDM Technologies</span>
+      <ul>
+        
+        <li><a href="https://github.com/DanielKraetschmer" rel="noopener">GitHub</a></li>
+        
+        <li><a href="https://x.com/krae_dan" rel="noopener">X</a></li>
+        
+        <li><a href="mailto:daniel.kraetschmer@spdm-tech.de">Email</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <p class="foot-status">SPDM Tech is in its build-up phase. The results shown come from our own demonstration parts and public data. <a href="/about/#where-we-are">Where we are</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle'), meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      function show() { btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
+      show();
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        meta.setAttribute('content', light ? '#f4f5f7' : '#0a0d12');
+        try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
+</body>
+</html>

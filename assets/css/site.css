@@ -1490,3 +1490,140 @@ h2.title { max-width: 820px; margin-top: 10px; font-size: clamp(30px, 3.8vw, 46p
 @media (max-width: 960px) {
   .me-chain { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------------------------------------------------------------- process simulation (weld) */
+
+:root {
+  /* zones of the weld, as in the promo (inferno by peak temperature) and the five thermocouples */
+  --z0: #59626e; --z1: #8a2267; --z2: #d44842; --z3: #f98e09; --z4: #f1ef75;
+  --p1: #f1ef75; --p2: #fa9207; --p3: #d74b3f; --p4: #a24bc9; --p5: #8e98a8;
+  --ph-ferrite: var(--data); --ph-pearlite: #b4a7f5; --ph-bainite: var(--eng); --ph-martensite: var(--hot);
+  --ph-austenite: #f4a259; --ph-base: #59626e;
+}
+
+:root[data-theme="light"] {
+  --z4: #c9b800; --p1: #b5a300; --p2: #d47800; --p3: #c0392b; --p4: #8e3fb5; --p5: #6b7380;
+  --ph-pearlite: #6b55c9; --ph-austenite: #c26a1c; --ph-base: #a3abb6;
+}
+
+:root[data-theme="light"] .ps-frame {
+  color-scheme: dark;
+  --bg: #0a0d12;
+  --line: #2a3441;
+  background: var(--bg);
+}
+
+.ps-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+
+.ps-frame img { display: block; width: 100%; height: auto; }
+
+.el-media.ps-frame { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+
+.ps-chart .ps-ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+
+.ps-chart text.ps-ref-label { fill: var(--soft); }
+
+.ps-chart .ps-zone-0 { fill: var(--z0); }
+.ps-chart .ps-zone-1 { fill: var(--z1); }
+.ps-chart .ps-zone-2 { fill: var(--z2); }
+.ps-chart .ps-zone-3 { fill: var(--z3); }
+.ps-chart .ps-zone-4 { fill: var(--z4); }
+
+.ps-chart .ps-en2d { stroke: var(--data); stroke-width: 2; stroke-dasharray: 6 4; }
+
+.ps-chart .ps-en3d { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 4; }
+
+.ps-chart .ps-arc { stroke: var(--hot); stroke-width: 4; stroke-opacity: 0.35; }
+
+.ps-chart .ps-band { fill: var(--eng); fill-opacity: 0.1; }
+
+.ps-chart .ps-now-line { stroke: var(--muted); stroke-width: 1; }
+
+.ps-chart .ps-probe { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+
+.ps-chart .ps-probe-dot { stroke: var(--bg); stroke-width: 2; }
+
+.ps-chart .ps-ring { fill: none; stroke: var(--text); stroke-width: 2; }
+
+.ps-sw-muted { background: var(--muted); }
+
+.ps-zones { margin-top: 4px; }
+
+.ps-zones li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--z); color: var(--soft); font-size: 16px; }
+
+.ps-zones b { color: var(--text); font-size: 14px; font-weight: 500; text-align: right; }
+
+.ps-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.ps-steps li { padding-top: 4px; }
+
+.ps-try { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: start; margin-top: 40px; }
+
+.ps-play { margin-bottom: 8px; cursor: pointer; }
+
+.ps-table-wrap { overflow-x: auto; margin-top: 28px; }
+
+.ps-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
+
+.ps-table th, .ps-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+
+.ps-table th { color: var(--muted); font-weight: 600; }
+
+.ps-table td { color: var(--soft); }
+
+.ps-table .ps-bar-col { width: 40%; }
+
+.ps-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid var(--p); border-radius: 50%; color: var(--p); font-size: 12px; font-weight: 700; }
+
+.ps-bar { display: flex; height: 18px; overflow: hidden; border-radius: 3px; background: var(--surface-2); }
+
+.ps-bar i { display: block; height: 100%; border-right: 1px solid var(--bg); }
+
+.ps-bar i:last-child { border-right: 0; }
+
+.ps-bar-big { height: 26px; margin-top: 18px; }
+
+.ps-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; color: var(--muted); font-size: 14px; }
+
+.ps-legend li { display: flex; align-items: center; gap: 8px; }
+
+.ps-key { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+
+.ps-zone-list li { padding: 14px 0 16px 16px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--z); }
+
+.ps-zone-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--soft); }
+
+.ps-zone-head b { color: var(--text); font-weight: 600; }
+
+.ps-zone-head small { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+.ps-zone-text { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+.ps-wide { margin-top: 36px; }
+
+.ps-wide figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+/* capabilities: the third card spans both columns, picture beside the text */
+.cap-grid > .cap-card.is-wide { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; margin-top: 28px; }
+
+/* the wide card stays out of the subgrid that lines up the two cards above it */
+.cap-card.is-wide .cap-body { display: flex; grid-row: auto; }
+
+.cap-card.is-wide .cap-body .trail { margin-bottom: 0; }
+
+.cap-card.is-wide .cap-body .button { margin-top: 28px; }
+
+.cap-card.is-wide .cap-media { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+
+.is-process { --accent: var(--eng); }
+
+.is-process .eyebrow { color: var(--eng); }
+
+/* home: a fifth capability spans the row */
+.two.four > :nth-child(5):last-child { grid-column: 1 / -1; }
+
+@media (max-width: 960px) {
+  .ps-try, .ps-steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cap-grid > .cap-card.is-wide { grid-template-columns: minmax(0, 1fr); }
+  .cap-card.is-wide .cap-media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+}
