@@ -19,8 +19,8 @@
 <meta property="og:title" content="Model Order Reduction &amp; Surrogate Models" />
 <meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers any load profile, with every number checked." />
-<meta name="twitter:description" property="og:description" content="From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers any load profile, with every number checked." />
+<meta name="description" content="From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers other load profiles in milliseconds, checked against the full model." />
+<meta name="twitter:description" property="og:description" content="From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers other load profiles in milliseconds, checked against the full model." />
 <link rel="canonical" href="https://www.spdm-tech.de/model-order-reduction/" />
 <meta property="og:url" content="https://www.spdm-tech.de/model-order-reduction/" />
 <meta property="og:site_name" content="SPDM Technologies" />
@@ -32,7 +32,7 @@
 <meta name="twitter:site" content="@krae_dan" />
 <meta name="twitter:creator" content="@krae_dan" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers any load profile, with every number checked.","headline":"Model Order Reduction \u0026amp; Surrogate Models","image":"https://www.spdm-tech.de/images/mor/mor-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/model-order-reduction/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From hours of FEM to milliseconds. A checked finite-element model condensed into a compact one that answers other load profiles in milliseconds, checked against the full model.","headline":"Model Order Reduction \u0026amp; Surrogate Models","image":"https://www.spdm-tech.de/images/mor/mor-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/model-order-reduction/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -89,7 +89,7 @@
     <div>
       <p class="eyebrow">Chapter 2 · Model order reduction</p>
       <h1>From hours of FEM to milliseconds.</h1>
-      <p class="lead">We condense a checked finite-element model into a compact one that gives the same answer for any load profile, in milliseconds. Fast enough for design studies, system simulation and the control unit itself.</p>
+      <p class="lead">We condense a checked finite-element model into a compact one that answers other load profiles in milliseconds, within 0.003&nbsp;K of the full model. Fast enough for design studies, system simulation and the control unit itself.</p>
       <a class="button" href="/contact/">Talk to us</a>
     </div>
     <figure class="mor-matrices">
@@ -112,11 +112,10 @@
 
 <section class="block key-figures-block">
   <div class="wrap">
-    <ul class="credentials">
+    <ul class="credentials three">
       <li><strong>334&#8239;889 → 21</strong><span>Unknowns: the full thermal model of the board and its reduced model</span></li>
-      <li><strong>2&nbsp;h&nbsp;05&nbsp;min</strong><span>CalculiX for one heat-up, 1 ms to 350 s. The reduced model: 1.3 ms</span></li>
-      <li><strong>0.003&nbsp;K</strong><span>Largest difference to CalculiX, anywhere on the board, at any time</span></li>
-      <li><strong>0</strong><span>Training runs: the reduced model comes straight from the finite-element matrices</span></li>
+      <li><strong>2&nbsp;h&nbsp;05&nbsp;min</strong><span>The full finite-element model for one heat-up, 1 ms to 350 s. The reduced model: 1.3 ms</span></li>
+      <li><strong>0.003&nbsp;K</strong><span>Largest difference to the full model, anywhere on the board, at any time</span></li>
     </ul>
   </div>
 </section>
@@ -124,15 +123,15 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">The result</p>
-    <h2 class="title">The reduced model on the CalculiX curve.</h2>
+    <h2 class="title">The reduced model on the curve of the full model.</h2>
     <div class="overlay-grid mor-result">
       <figure class="mor-chart-figure">
-        <svg class="heat-curve mor-chart" id="mor-heatup" viewBox="0 0 700 380" role="img" aria-label="Temperature rise of the hottest U1 pad over time, 1 ms to 300 s on a logarithmic axis: CalculiX and the reduced model lie on top of each other"></svg>
-        <p class="mor-legend"><span class="sw sw-both"></span>CalculiX, 334&#8239;889 unknowns <span class="sw sw-source"></span>Reduced model, 21 unknowns, computed in your browser</p>
+        <svg class="heat-curve mor-chart" id="mor-heatup" viewBox="0 0 700 380" role="img" aria-label="Temperature rise of the hottest U1 pad over time, 1 ms to 300 s on a logarithmic axis: the full model and the reduced model lie on top of each other"></svg>
+        <p class="mor-legend"><span class="sw sw-both"></span>Full model, 334&#8239;889 unknowns <span class="sw sw-source"></span>Reduced model, 21 unknowns, computed in your browser</p>
       </figure>
       <div>
         <dl class="mor-times">
-          <dt>CalculiX</dt><dd class="mono">2 h 05 min</dd>
+          <dt>Full model</dt><dd class="mono">2 h 05 min</dd>
           <dt>Reduced model</dt><dd class="mono is-hot">1.3 ms</dd>
           <dt>Largest difference, anywhere on the board</dt><dd class="mono is-eng">0.003 K</dd>
         </dl>
@@ -182,7 +181,7 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2 class="title">Four steps, each one a script you can rerun.</h2>
+    <h2 class="title">Four steps, all scripted.</h2>
     <ol class="steps">
       <li>
         <img src="/images/mor/mor-mesh-800.webp" srcset="/images/mor/mor-mesh-480.webp 480w, /images/mor/mor-mesh-800.webp 800w" sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 300px" alt="" width="960" height="960" loading="lazy" decoding="async">
@@ -195,7 +194,7 @@
         <img src="/images/mor/mor-matrix-full-480.webp" srcset="/images/mor/mor-matrix-full-480.webp 480w" sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 300px" alt="" width="560" height="560" loading="lazy" decoding="async">
 
         <p class="label">2 · Matrices</p>
-        <h3>K and C from CalculiX</h3>
+        <h3>K and C from the solver</h3>
         <p>Conductivity, heat capacity and the load, exported by the solver. They reproduce its own result to 5·10⁻⁵&nbsp;K.</p>
       </li>
       <li>
@@ -219,8 +218,8 @@
   <div class="wrap evidence-grid">
     <div>
       <p class="eyebrow">The evidence</p>
-      <h2 class="title">Every number comes with its check.</h2>
-      <p class="lead">A reduced model is only useful if it is as trustworthy as the model it replaces. These checks are part of every reduction.</p>
+      <h2 class="title">How the results were checked.</h2>
+      <p class="lead">These checks are part of every reduction.</p>
       <table class="mor-sizes">
         <caption class="label">How many unknowns are enough? Largest difference, whole board</caption>
         <thead><tr><th>Reduced model</th><th>Heat-up</th><th>30 s pulses</th></tr></thead>
@@ -236,9 +235,9 @@
       </table>
     </div>
     <article class="dossier">
-      <div class="dossier-head mono"><span>Decision dossier</span><span>Arduino Nano IO Shield</span></div>
+      <div class="dossier-head mono"><span>Checks</span><span>Arduino Nano IO Shield</span></div>
       <ul class="evidence-list">
-        <li><span>Matrices from CalculiX</span><strong class="mono">reproduce its field to 5·10⁻⁵ K</strong></li>
+        <li><span>Matrices from the solver</span><strong class="mono">reproduce its field to 5·10⁻⁵ K</strong></li>
         <li><span>Size</span><strong class="mono">334&#8239;889 → 21 unknowns</strong></li>
         <li><span>Heat-up, 1 ms to 350 s</span><strong class="mono">0.003 K, whole board</strong></li>
         <li><span>New load: 30 s pulses</span><strong class="mono">0.002 K against the full system</strong></li>
@@ -252,7 +251,7 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">Beyond this board</p>
-    <h2 class="title">Reduced where the physics allows, learned where it does not.</h2>
+    <h2 class="title">Model order reduction for linear models, surrogate models for parameter studies.</h2>
     <div class="two three">
       <article class="field is-pcb">
         <p class="eyebrow">Model order reduction</p>
@@ -271,16 +270,16 @@
         <ul class="trail">
           <li>Geometry, material and cooling as parameters</li>
           <li>Sensitivities: which inputs really matter</li>
-          <li>Built on years of work with optiSLang (optiSLang Award 2019)</li>
+          <li>Built on years of work on surrogate models and robust design</li>
         </ul>
       </article>
       <article class="field is-eng">
-        <p class="eyebrow">Where they pay off</p>
-        <h3>Wherever one answer is not enough.</h3>
+        <p class="eyebrow">Applications</p>
+        <h3>Where many evaluations are needed.</h3>
         <p class="field-text">Thousands of evaluations instead of one: in the design loop, the system model and the product itself.</p>
         <ul class="trail">
           <li>Design studies, optimisation and robustness</li>
-          <li>System simulation and digital twins</li>
+          <li>System simulation</li>
           <li>Derating and monitoring in control units</li>
         </ul>
       </article>
@@ -301,7 +300,7 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="note assumptions">Assumptions: the thermal model of the <a href="/pcb-thermal/">PCB thermal page</a>, linear (constant material values and convection), so the reduced model is valid for this layout, this cooling and these typical material values; change one and the reduction is rebuilt in minutes. Temperatures are rises above ambient air at the hottest of the 32 U1 pads. Times measured on the same machine: CalculiX on 8 cores for the log-spaced run with 164 time steps; the reduced model as the best of 20 runs; the full system with its matrices solved directly (one factorisation, 1 s steps). Against that direct solution the reduced model is still about 9000 times faster. Above 100 s the CalculiX curve is the run with 2.5 s time steps, and the reduced model in your browser uses the same steps.</p>
+    <p class="note assumptions">Assumptions: the thermal model of the <a href="/pcb-thermal/">PCB thermal page</a>, linear (constant material values and convection), so the reduced model is valid for this layout, this cooling and these typical material values; change one and the reduction is rebuilt in minutes. Temperatures are rises above ambient air at the hottest of the 32 U1 pads. Times measured on the same machine: the finite-element solver on 8 cores for the log-spaced run with 164 time steps; the reduced model as the best of 20 runs; the full system with its matrices solved directly (one factorisation, 1 s steps). Against that direct solution the reduced model is still about 9000 times faster. Above 100 s the curve of the full model is the run with 2.5 s time steps, and the reduced model in your browser uses the same steps.</p>
   </div>
 </section>
 
@@ -319,8 +318,8 @@
   <div class="wrap">
     <div class="cta-copy">
       <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
-      <h2>Have a model that is too slow for the question? Let's reduce it.</h2>
-      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+      <h2>Have a model that is too slow for the question? Send us the model.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
     </div>
     <a class="button" href="/contact/">Become a pilot partner</a>
   </div>
@@ -477,7 +476,7 @@
     romLine = line(hc, H.t, ys, hx, hy, 'curve');
     var dev = 0;
     ys.forEach(function (v, i) { if (H.ccx[i] !== null) dev = Math.max(dev, Math.abs(v - H.ccx[i])); });
-    document.getElementById('mor-heatup-live').textContent = ms.toFixed(1) + ' ms on the curve’s own time steps, at most ' + dev.toFixed(2) + ' K from CalculiX.';
+    document.getElementById('mor-heatup-live').textContent = ms.toFixed(1) + ' ms on the curve’s own time steps, at most ' + dev.toFixed(2) + ' K from the full model.';
   }
 
   [power, on, off].forEach(function (s) { s.addEventListener('input', runPulse); });

@@ -19,8 +19,8 @@
 <meta property="og:title" content="Electronics Thermal" />
 <meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="From Gerber files to a live thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
-<meta name="twitter:description" property="og:description" content="From Gerber files to a live thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
+<meta name="description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
+<meta name="twitter:description" property="og:description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
 <link rel="canonical" href="https://www.spdm-tech.de/electronics-thermal/" />
 <meta property="og:url" content="https://www.spdm-tech.de/electronics-thermal/" />
 <meta property="og:site_name" content="SPDM Technologies" />
@@ -32,7 +32,7 @@
 <meta name="twitter:site" content="@krae_dan" />
 <meta name="twitter:creator" content="@krae_dan" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From Gerber files to a live thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters.","headline":"Electronics Thermal","image":"https://www.spdm-tech.de/images/pcb/pcb-thermal-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/electronics-thermal/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters.","headline":"Electronics Thermal","image":"https://www.spdm-tech.de/images/pcb/pcb-thermal-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/electronics-thermal/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -76,8 +76,8 @@
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Capability · Electronics thermal</p>
-      <h1>From Gerber files to a live thermal model.</h1>
-      <p class="lead">Your board as it is manufactured, turned into a checked thermal model, reduced to milliseconds and combined with the components on it. Answers for the layout review, the load profile and the derating, each with its check.</p>
+      <h1>From Gerber files to a fast thermal model.</h1>
+      <p class="lead">Your board as it is manufactured, its geometry taken directly from the Gerber files and turned into a checked thermal model, reduced to milliseconds and combined with the components on it. Answers for the layout review, the load profile and the derating, each with its check.</p>
       <a class="button" href="/contact/">Talk to us</a>
     </div>
     <figure class="board-figure">
@@ -94,10 +94,9 @@
 
 <section class="block key-figures-block">
   <div class="wrap">
-    <ul class="credentials">
-      <li><strong>0</strong><span>CAD models built: the geometry comes straight from the Gerber files</span></li>
+    <ul class="credentials three">
       <li><strong>+53.6&nbsp;K</strong><span>Hottest pad at 1 W, from the full board model</span></li>
-      <li><strong>1.3&nbsp;ms</strong><span>For a heat-up that takes CalculiX 2 h 05 min, with the same answer</span></li>
+      <li><strong>1.3&nbsp;ms</strong><span>For a heat-up that takes the full finite-element model 2 h 05 min, with the same answer</span></li>
       <li><strong>105.0&nbsp;K/W</strong><span>From junction to air for the microcontroller, on this board</span></li>
     </ul>
   </div>
@@ -133,7 +132,7 @@
         <div class="el-body">
           <p class="label">Chapter 2 · Reduced model</p>
           <h3><a href="/model-order-reduction/">From hours of FEM to milliseconds.</a></h3>
-          <p>The board model condensed to 21 unknowns, with the same answer for any load profile.</p>
+          <p>The board model condensed to 21 unknowns; it answers other load profiles within 0.003 K of the full model.</p>
           <p class="cap-figure"><strong>334&#8239;889&nbsp;→&nbsp;21</strong><span>Unknowns, 0.003&nbsp;K largest difference</span></p>
         </div>
       </li>
@@ -152,8 +151,8 @@
       <li class="is-next">
         <div class="el-body">
           <p class="label">Next · not shown yet</p>
-          <h3>Assemblies, housing, digital twin.</h3>
-          <p>More components, heat sinks and the housing as further blocks; the reduced board in the system simulation and in the product itself.</p>
+          <h3>Several components, heat sinks, housing.</h3>
+          <p>More components, heat sinks and the housing as further blocks; the reduced board in the system simulation.</p>
         </div>
       </li>
     </ol>
@@ -195,13 +194,13 @@
       <p class="lead">Each model is checked on its own before the next one builds on it. The details are in each chapter.</p>
     </div>
     <article class="dossier">
-      <div class="dossier-head mono"><span>Decision dossier</span><span>Arduino Nano IO Shield</span></div>
+      <div class="dossier-head mono"><span>Checks</span><span>Arduino Nano IO Shield</span></div>
       <ul class="evidence-list">
         <li><span>1 · Energy balance of the board model</span><strong class="mono">1.00005 W of 1 W</strong></li>
         <li><span>1 · Mesh refined at U1</span><strong class="mono">+1.6 % at the hottest pad</strong></li>
-        <li><span>2 · Matrices against CalculiX</span><strong class="mono">5·10⁻⁵ K</strong></li>
+        <li><span>2 · Matrices against the solver result</span><strong class="mono">5·10⁻⁵ K</strong></li>
         <li><span>2 · Reduced board, heat-up and pulses</span><strong class="mono">≤ 0.003 K, whole board</strong></li>
-        <li><span>3 · Package model against CalculiX</span><strong class="mono">K and C identical to 3·10⁻⁸</strong></li>
+        <li><span>3 · Package model against the full finite-element model</span><strong class="mono">K and C identical to 3·10⁻⁸</strong></li>
         <li><span>3 · Coupled reduced models against the full ones</span><strong class="mono">≤ 0.054 K, package and board</strong></li>
       </ul>
     </article>
@@ -213,7 +212,7 @@
     <div class="cta-copy">
       <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
       <h2>Have a board or a component that runs warm? Send us its data.</h2>
-      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
     </div>
     <a class="button" href="/contact/">Become a pilot partner</a>
   </div>

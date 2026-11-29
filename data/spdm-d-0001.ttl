@@ -161,7 +161,7 @@
     sd:modelParameter "RIGHT_HOLE_D, RIGHT_HOLE_DEPTH, HOLE_CHAMFER" .
 :an_static a sd:StaticAnalysis ;
     rdfs:label "Torsion analysis"@en ;
-    rdfs:comment "Solver: CalculiX, 2nd-order tetrahedra"@en ;
+    rdfs:comment "Solver: finite-element solver, 2nd-order tetrahedra"@en ;
     rdfs:comment "Script: spdm_demo_spool_fem.py"@en ;
     rdfs:comment "Twist of the spigot end: 0.233°"@en ;
     sd:analyses :part ;
@@ -173,7 +173,7 @@
     sd:produces :res_stress .
 :an_modal a sd:ModalAnalysis ;
     rdfs:label "Modal analysis"@en ;
-    rdfs:comment "Solver: CalculiX, 2nd-order tetrahedra"@en ;
+    rdfs:comment "Solver: finite-element solver, 2nd-order tetrahedra"@en ;
     rdfs:comment "Script: spdm_demo_spool_modal_fem.py"@en ;
     rdfs:comment "Modes: 9.33, 10.63, 10.64, 13.26, 14.14, 22.46 kHz"@en ;
     sd:analyses :part ;

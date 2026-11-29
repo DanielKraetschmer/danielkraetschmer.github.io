@@ -104,11 +104,10 @@
 
 <section class="block key-figures-block">
   <div class="wrap">
-    <ul class="credentials">
+    <ul class="credentials three">
       <li><strong>+53.6&nbsp;K</strong><span>Hottest pad, 1 W into the microcontroller (U1)</span></li>
       <li><strong>30&nbsp;s</strong><span>To reach 63 % of the final temperature</span></li>
       <li><strong>132&nbsp;s</strong><span>To reach 90 % of the final temperature</span></li>
-      <li><strong>0</strong><span>CAD models built: the geometry comes straight from the Gerber files</span></li>
     </ul>
   </div>
 </section>
@@ -152,7 +151,7 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2 class="title">Four steps, each one a script you can rerun.</h2>
+    <h2 class="title">Four steps, all scripted.</h2>
     <ol class="steps">
       <li>
         <img src="/images/pcb/pcb-gerber-top-1200.webp" srcset="/images/pcb/pcb-gerber-top-480.webp 480w, /images/pcb/pcb-gerber-top-800.webp 800w, /images/pcb/pcb-gerber-top-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 300px" alt="" width="1200" height="1181" class="contain" loading="lazy" decoding="async">
@@ -180,7 +179,7 @@
 
         <p class="label">4 · Solve</p>
         <h3>Steady state and heat-up</h3>
-        <p>CalculiX solves the temperature field: at equilibrium and second by second after power-on.</p>
+        <p>The finite-element solver computes the temperature field: at equilibrium and second by second after power-on.</p>
       </li>
     </ol>
   </div>
@@ -223,11 +222,11 @@
   <div class="wrap evidence-grid">
     <div>
       <p class="eyebrow">The evidence</p>
-      <h2 class="title">Every number comes with its check.</h2>
-      <p class="lead">An answer for a design decision has to hold up. These checks run with every analysis and are reported, not assumed.</p>
+      <h2 class="title">How the results were checked.</h2>
+      <p class="lead">These checks run with every analysis.</p>
     </div>
     <article class="dossier">
-      <div class="dossier-head mono"><span>Decision dossier</span><span>Arduino Nano IO Shield</span></div>
+      <div class="dossier-head mono"><span>Checks</span><span>Arduino Nano IO Shield</span></div>
       <ul class="evidence-list">
         <li><span>Energy balance</span><strong class="mono">1.00005 W of 1 W</strong></li>
         <li><span>Hand check, mean surface rise P / hA</span><strong class="mono">11.204 vs 11.204 K</strong></li>
@@ -260,7 +259,7 @@
     <a class="chapter-card" href="/model-order-reduction/">
       <span class="label">Next chapter · 2 of 3</span>
       <strong>Reduced model: From hours of FEM to milliseconds.</strong>
-      <span class="chapter-text">The board model condensed to 21 unknowns, with the same answer for any load profile.</span>
+      <span class="chapter-text">The board model condensed to 21 unknowns; it answers other load profiles within 0.003 K of the full model.</span>
     </a>
   </div>
 </section>
@@ -270,7 +269,7 @@
     <div class="cta-copy">
       <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
       <h2>Have a board that runs warm? Send us its Gerber files.</h2>
-      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
     </div>
     <a class="button" href="/contact/">Become a pilot partner</a>
   </div>

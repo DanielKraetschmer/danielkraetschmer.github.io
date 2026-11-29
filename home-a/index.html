@@ -72,18 +72,18 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Simulation data · AI-assisted engineering</p>
-      <h1>One question. One answer you can defend.</h1>
-      <p class="lead">SPDM Tech turns simulation into evidence for decisions: AI-assisted analysis produces the result, and connected data shows where it came from.</p>
+      <p class="eyebrow">FEM and thermal simulation · open-source solvers</p>
+      <h1>AI-assisted simulation, reviewed by engineering experts.</h1>
+      <p class="lead">AI agents build and solve the models as scripts, with open-source solvers and no licence costs. Each result is checked against a hand calculation or a finer mesh, and reviewed by engineering experts before you get it.</p>
       <a class="button" href="/contact/">Talk to us</a>
     </div>
     <div class="dossier-set">
-    <div class="dossier-switch" role="tablist" aria-label="Example decision dossiers">
+    <div class="dossier-switch" role="tablist" aria-label="Examples">
       <button class="tab" role="tab" id="tab-dossier-pcb" aria-controls="dossier-pcb" aria-selected="true">Circuit board</button>
       <button class="tab" role="tab" id="tab-dossier-shaft" aria-controls="dossier-shaft" aria-selected="false">Turned shaft</button>
     </div>
     <article class="dossier" role="tabpanel" id="dossier-pcb" aria-labelledby="tab-dossier-pcb">
-      <div class="dossier-head mono"><span>Decision dossier · example</span><span>Circuit board, U1 at 1&nbsp;W</span></div>
+      <div class="dossier-head mono"><span>Example</span><span>Circuit board, U1 at 1&nbsp;W</span></div>
       <div class="dossier-main">
         <div class="dossier-board">
           <div class="board-stack">
@@ -106,7 +106,7 @@
       <p class="status"><strong>Your call:</strong> compare it with the part's temperature limit at your ambient. <a href="/pcb-thermal/">See the full analysis</a></p>
     </article>
     <article class="dossier" role="tabpanel" id="dossier-shaft" aria-labelledby="tab-dossier-shaft" hidden="">
-      <div class="dossier-head mono"><span>Decision dossier · example</span><span>Demo spool SPDM-D-0001, drive end</span></div>
+      <div class="dossier-head mono"><span>Example</span><span>Demo spool SPDM-D-0001, drive end</span></div>
       <div class="dossier-main">
         <img src="/images/home/spool_torsion-1200.webp" srcset="/images/home/spool_torsion-480.webp 480w, /images/home/spool_torsion-800.webp 800w, /images/home/spool_torsion-1200.webp 1200w" sizes="(max-width: 520px) 100vw, (max-width: 960px) 50vw, 330px" alt="Turned spool coloured by stress, with a bright ring marking the peak at the undercut" width="1200" height="1000" loading="lazy" decoding="async" />
 
@@ -129,7 +129,7 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">The evidence</p>
-    <h2 class="title">Every answer comes with what management needs to judge it.</h2>
+    <h2 class="title">Each result with the checks behind it.</h2>
     <div class="tabs" role="tablist" aria-label="Evidence">
       <button class="tab" role="tab" id="tab-stress" aria-controls="panel-stress" aria-selected="true">Strength</button>
       <button class="tab" role="tab" id="tab-vibration" aria-controls="panel-vibration" aria-selected="false">Vibration</button>
@@ -142,7 +142,7 @@
 
       <div>
         <h3>269 MPa</h3>
-        <p class="meaning">The risk is located: one small radius carries the peak, so that is where a design change pays off.</p>
+        <p class="meaning">The peak stress is in the R0.4 undercut. A larger radius there would lower it.</p>
         <ul class="facts">
           <li><span>Stress concentration at the undercut</span><span>Kt 1.55</span></li>
           <li><span>Hand check, Ø10 journal</span><span>40.9 vs 40.7 MPa</span></li>
@@ -167,7 +167,7 @@
 
       <div>
         <h3>91,172 nodes</h3>
-        <p class="meaning">The model is finest where the risk is. Everything behind it is a script, so the analysis can be rerun and reviewed.</p>
+        <p class="meaning">Mesh refined to 0.15&nbsp;mm at the undercut. All steps are scripted and can be rerun.</p>
         <ul class="facts">
           <li><span>Elements, second order</span><span>54,610</span></li>
           <li><span>Element size at the undercut</span><span>0.15 mm</span></li>
@@ -198,31 +198,28 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">How we get there</p>
-    <h2 class="title">Three capabilities build every dossier.</h2>
+    <h2 class="title">Three fields of work.</h2>
     <div class="two three">
       <article class="field is-eng">
         <p class="eyebrow">AI-assisted CAD &amp; FEM</p>
-        <h3>We produce the answer.</h3>
-        <p class="field-text">AI agents work in a sealed environment, script every step and check their own results.</p>
+        <p class="field-text">AI agents build and solve the models as scripts, in an isolated container and with open-source solvers. Each result is compared with a hand calculation or a finer mesh and reviewed by engineering experts.</p>
         <ol class="trail">
           <li>Drawing becomes a parametric model</li>
           <li>Model is meshed and solved</li>
-          <li>Result is compared with a known answer</li>
+          <li>Result is checked and reviewed</li>
         </ol>
       </article>
       <article class="field is-data">
         <p class="eyebrow">Simulation process &amp; data management</p>
-        <h3>We make it traceable.</h3>
-        <p class="field-text">Knowledge graphs connect simulation to the systems where your decisions are made.</p>
+        <p class="field-text">Knowledge graphs link simulation runs to requirements and product data.</p>
         <ol class="trail">
           <li>Requirement and product data are linked</li>
           <li>Geometry, mesh and run are recorded</li>
-          <li>The decision keeps its full history</li>
+          <li>Run, inputs and result stay linked</li>
         </ol>
       </article>
       <article class="field is-pcb">
         <p class="eyebrow">Electronics thermal</p>
-        <h3>We read the board as built.</h3>
         <p class="field-text">Gerber and drill files become a thermal model, reduced to milliseconds and coupled with the components on it.</p>
         <ol class="trail">
           <li>Hot spots from the manufacturing data</li>
@@ -240,8 +237,8 @@
   <div class="wrap">
     <div class="cta-copy">
       <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
-      <h2>What should your next dossier answer?</h2>
-      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get a checked answer.</p>
+      <h2>What question should we answer next?</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
     </div>
     <a class="button" href="/contact/">Become a pilot partner</a>
   </div>
