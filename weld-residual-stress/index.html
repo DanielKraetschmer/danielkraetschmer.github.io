@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0d12" />
+  <script>
+    /* Dark is the default; light only when the visitor chose it with the header toggle. */
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f5f7'); } } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/images/logo/spdm-tech-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/spdm-tech-favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/logo/spdm-tech-icon-180.png">
+  <link href="/assets/css/site.css" rel="stylesheet">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Weld Residual Stress and Distortion | SPDM Technologies</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Weld Residual Stress and Distortion" />
+<meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The temperatures of an S355 butt weld in a structural model. Residual stress at the yield strength along the weld and angular distortion of the plates, checked for balance and against hand estimates." />
+<meta name="twitter:description" property="og:description" content="The temperatures of an S355 butt weld in a structural model. Residual stress at the yield strength along the weld and angular distortion of the plates, checked for balance and against hand estimates." />
+<link rel="canonical" href="https://www.spdm-tech.de/weld-residual-stress/" />
+<meta property="og:url" content="https://www.spdm-tech.de/weld-residual-stress/" />
+<meta property="og:site_name" content="SPDM Technologies" />
+<meta property="og:image" content="https://www.spdm-tech.de/images/weld/weld-stress-reel-poster.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.spdm-tech.de/images/weld/weld-stress-reel-poster.jpg" />
+<meta name="twitter:title" content="Weld Residual Stress and Distortion" />
+<meta name="twitter:site" content="@krae_dan" />
+<meta name="twitter:creator" content="@krae_dan" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"The temperatures of an S355 butt weld in a structural model. Residual stress at the yield strength along the weld and angular distortion of the plates, checked for balance and against hand estimates.","headline":"Weld Residual Stress and Distortion","image":"https://www.spdm-tech.de/images/weld/weld-stress-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/weld-residual-stress/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand lockup" href="/" aria-label="SPDM Tech, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+<span class="word"><b>SPDM</b> <i>Tech</i></span></a>
+      <nav class="site-nav" aria-label="Main">
+        
+        <ul>
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/capabilities/" aria-current="true">Capabilities</a></li>
+          
+          <li><a href="/team/">Team</a></li>
+          
+          <li><a href="/about/">About</a></li>
+          
+          <li><a href="/contact/">Contact</a></li>
+          
+          <li><a href="/impressum/">Impressum</a></li>
+          
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode" title="Switch between dark and light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+
+<nav class="chapter-bar" aria-label="Chapters of Process simulation">
+  <div class="wrap">
+    <a class="chapter-home" href="/process-simulation/">Process simulation</a>
+    <ol>
+      <li><a href="/weld-thermal/"><span class="mono">1</span> Weld thermal</a></li>
+      <li><a href="/weld-microstructure/"><span class="mono">2</span> Microstructure and hardness</a></li>
+      <li><a href="/weld-residual-stress/" aria-current="page"><span class="mono">3</span> Residual stress and distortion</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chapter 3 · Residual stress and distortion</p>
+      <h1>One pass, the stress it leaves behind.</h1>
+      <p class="lead">The temperatures of <a href="/weld-thermal/">chapter 1</a> in a structural model. The hot steel expands and the cold plate around it holds it back; on cooling it shrinks and is held back again. What remains is tension along the weld and two plates folded into a shallow V.</p>
+      <a class="button" href="/contact/">Talk to us</a>
+    </div>
+    <figure class="board-figure ps-hero">
+      <div class="ps-frame"><img src="/images/weld/weld-stress-arc-1360.webp" srcset="/images/weld/weld-stress-arc-480.webp 480w, /images/weld/weld-stress-arc-900.webp 900w, /images/weld/weld-stress-arc-1360.webp 1360w" sizes="(max-width: 960px) 100vw, 640px" alt="The plate during welding, coloured by the stress along the weld: compression beside the arc, tension in the cooling weld behind it" width="1360" height="800" decoding="async">
+</div>
+      <figcaption>Stress along the weld during the pass: compression (blue) beside the arc, tension (red) where the weld cools. Deformation × 10.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block key-figures-block">
+  <div class="wrap">
+    <ul class="credentials">
+      <li><strong>454&nbsp;MPa</strong><span>Tension along the weld at mid-thickness: the steel is at its yield strength</span></li>
+      <li><strong>±&nbsp;17&nbsp;mm</strong><span>Width of the tension zone either side of the joint line, compression further out</span></li>
+      <li><strong>0.89°</strong><span>Angular distortion per plate, 1.78° between the two</span></li>
+      <li><strong>167&nbsp;kN</strong><span>Force locked in along the weld; a hand estimate gives 202&nbsp;kN</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="try-it">
+  <div class="wrap">
+    <p class="eyebrow">Why the stress stays · follow five points</p>
+    <h2 class="title">Pushed into compression, pulled into tension.</h2>
+    <p class="lead mor-lead">The same five points as in <a href="/weld-microstructure/#try-it">chapter 2</a>, on the top face halfway along the weld. The chart shows the stress along the weld against the temperature of each point. The dashed lines are the yield strength: it drops as the steel heats up and comes back as it cools, and the stress cannot go beyond it.</p>
+    <div class="ps-try">
+      <figure class="mor-chart-figure">
+        <svg class="heat-curve ps-chart" id="st-paths" viewBox="0 0 700 440" role="img" aria-label="Stress along the weld against temperature at the five points, with the yield strength as a limit"></svg>
+        <p class="mor-legend">Heating runs to the right, cooling back to the left · dashed: ± yield strength over temperature</p>
+      </figure>
+      <div class="mor-controls">
+        <label class="range"><span>Time since the arc started: <b class="mono" id="st-t-v"></b></span><input type="range" id="st-step" min="0" max="1" step="1" value="0"></label>
+        <button class="button ps-play" type="button" id="st-play">Play</button>
+        <dl class="mor-times cm-steady"><dt>Angular distortion per plate</dt><dd class="mono is-hot" id="st-angle"></dd></dl>
+        <p class="meaning small" id="st-what"></p>
+      </div>
+    </div>
+    <div class="ps-table-wrap">
+      <table class="ps-table" id="st-table">
+        <thead><tr><th>#</th><th>From joint</th><th>Zone (chapter 2)</th><th>Now</th><th>Stress now</th><th>Most compressed</th><th>Plastic strain</th><th>After cooling</th></tr></thead>
+        <tbody>
+          <tr style="--p:var(--p1)">
+            <td><span class="ps-num mono">1</span></td>
+            <td class="mono">0 mm</td>
+            <td>fusion zone</td>
+            <td class="mono st-temp"></td>
+            <td class="mono st-sx"></td>
+            <td class="mono st-min"></td>
+            <td class="mono st-pe"></td>
+            <td class="mono">376 MPa</td>
+          </tr>
+          <tr style="--p:var(--p2)">
+            <td><span class="ps-num mono">2</span></td>
+            <td class="mono">6 mm</td>
+            <td>coarse-grain HAZ</td>
+            <td class="mono st-temp"></td>
+            <td class="mono st-sx"></td>
+            <td class="mono st-min"></td>
+            <td class="mono st-pe"></td>
+            <td class="mono">394 MPa</td>
+          </tr>
+          <tr style="--p:var(--p3)">
+            <td><span class="ps-num mono">3</span></td>
+            <td class="mono">7 mm</td>
+            <td>fine-grain HAZ</td>
+            <td class="mono st-temp"></td>
+            <td class="mono st-sx"></td>
+            <td class="mono st-min"></td>
+            <td class="mono st-pe"></td>
+            <td class="mono">406 MPa</td>
+          </tr>
+          <tr style="--p:var(--p4)">
+            <td><span class="ps-num mono">4</span></td>
+            <td class="mono">8 mm</td>
+            <td>intercritical HAZ</td>
+            <td class="mono st-temp"></td>
+            <td class="mono st-sx"></td>
+            <td class="mono st-min"></td>
+            <td class="mono st-pe"></td>
+            <td class="mono">401 MPa</td>
+          </tr>
+          <tr style="--p:var(--p5)">
+            <td><span class="ps-num mono">5</span></td>
+            <td class="mono">10 mm</td>
+            <td>base metal</td>
+            <td class="mono st-temp"></td>
+            <td class="mono st-sx"></td>
+            <td class="mono st-min"></td>
+            <td class="mono st-pe"></td>
+            <td class="mono">398 MPa</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The result · at 20&nbsp;°C</p>
+    <h2 class="title">Tension at the weld, compression beside it.</h2>
+    <div class="two">
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-residual-x-1370.webp" srcset="/images/weld/weld-residual-x-800.webp 800w, /images/weld/weld-residual-x-1370.webp 1370w" sizes="(max-width: 960px) 100vw, 600px" alt="The cooled plate cut open halfway along the weld, coloured by the stress along the weld: a red band of tension at the weld, blue compression beside it" width="1370" height="650" loading="lazy" decoding="async">
+</div>
+        <figcaption>Along the weld (σx): tension over ±&nbsp;17&nbsp;mm, down to -160&nbsp;MPa compression further out. Cut at x&nbsp;=&nbsp;76&nbsp;mm, deformation × 10.</figcaption>
+      </figure>
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-residual-y-1370.webp" srcset="/images/weld/weld-residual-y-800.webp 800w, /images/weld/weld-residual-y-1370.webp 1370w" sizes="(max-width: 960px) 100vw, 600px" alt="The same plate coloured by the stress across the weld" width="1370" height="650" loading="lazy" decoding="async">
+</div>
+        <figcaption>Across the weld (σy): up to 336&nbsp;MPa near the top face, 219&nbsp;MPa at mid-thickness on the weld line.</figcaption>
+      </figure>
+    </div>
+    <p class="meaning">The tension along the weld is higher than the 355&nbsp;MPa yield strength. That is not an error: there is stress across the weld at the same time, and steel yields under the combined stress (von Mises), not under one component. At the five points it is 354–355&nbsp;MPa, the yield strength. The ridge on the weld line is hot steel upset in thickness, shown ×&nbsp;10; it is mostly a model artefact, because the melt is treated as a soft solid that cannot flow.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Distortion · section x = 76&nbsp;mm</p>
+    <h2 class="title">The plates fold into a V.</h2>
+    <p class="lead mor-lead">The top of the weld is hotter and shrinks more than the root, so the free plates fold up. Nine tenths of the angle form between 13 and 30&nbsp;s after the arc start: while the arc travels and the weld behind it cools.</p>
+    <figure class="cm-figure ps-wide">
+      <div class="cm-frame ps-frame"><img src="/images/weld/weld-distortion-1710.webp" srcset="/images/weld/weld-distortion-900.webp 900w, /images/weld/weld-distortion-1710.webp 1710w" sizes="(max-width: 1280px) 100vw, 1200px" alt="Cross-section of the two plates folded into a V after welding, next to a chart of the angle over time" width="1710" height="420" loading="lazy" decoding="async">
+</div>
+      <figcaption>The section after cooling, displacement × 20, grey: before welding. Right: the angle per plate over time, logarithmic.</figcaption>
+    </figure>
+    <ul class="credentials">
+      <li><strong>0.89°</strong><span>Angle per plate; the outer edge rises 1.17&nbsp;mm</span></li>
+      <li><strong>0.19&nbsp;mm</strong><span>Shrinkage across the weld, both plates</span></li>
+      <li><strong>0.041&nbsp;mm</strong><span>Shrinkage along the weld</span></li>
+      <li><strong>0.20&nbsp;mm</strong><span>The weld line bows over its length</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="what-if">
+  <div class="wrap">
+    <p class="eyebrow">What if · a stronger plate</p>
+    <h2 class="title">The stress follows the yield strength, the distortion does not.</h2>
+    <p class="lead mor-lead">355&nbsp;MPa is the minimum the standard guarantees for S355; delivered plates are often stronger. The same model with 420&nbsp;MPa (an assumed typical value, no mill certificate) on the 2&nbsp;mm grid:</p>
+    <div class="ps-table-wrap">
+      <table class="ps-table st-compare">
+        <thead><tr><th>Result</th><th>Yield 355&nbsp;MPa</th><th>Yield 420&nbsp;MPa</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Tension along the weld, mid-thickness</td><td class="mono">436 MPa</td><td class="mono">517 MPa</td><td class="mono is-hot">+19 %</td></tr>
+          <tr><td>Tension at the five points</td><td class="mono">384–416 MPa</td><td class="mono">447–488 MPa</td><td class="mono is-hot">+17 %</td></tr>
+          <tr><td>Force locked in along the weld</td><td class="mono">166 kN</td><td class="mono">166 kN</td><td class="mono">+0 %</td></tr>
+          <tr><td>Angle per plate</td><td class="mono">0.88°</td><td class="mono">0.89°</td><td class="mono">+1 %</td></tr>
+          <tr><td>Shrinkage across the weld</td><td class="mono">0.19 mm</td><td class="mono">0.18 mm</td><td class="mono">-5 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meaning">The force locked in by the weld is set by the heat input, not by the yield strength. A stronger plate carries it in a narrower band at a higher stress. For the distortion, the nominal value is enough; for the residual stress you need the real yield strength from the mill certificate.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The whole story</p>
+    <h2 class="title">What one weld pass leaves behind, in under two minutes.</h2>
+    <video class="promo-video" controls preload="none" playsinline poster="/images/weld/weld-stress-reel-poster.jpg" width="1280" height="720">
+      <source src="/images/weld/weld-stress-reel-720.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="block" id="inputs">
+  <div class="wrap">
+    <p class="eyebrow">Inputs and where they come from</p>
+    <h2 class="title">Standard steel curves, one simplification on purpose.</h2>
+    <p class="lead mor-lead">The transformation of the steel also changes its volume, and that lowers the tension in the weld zone. This chapter leaves it out on purpose: thermal strain only, a common first step. It is the next step of the model.</p>
+    <ol class="lineage">
+      <li class="is-source">
+        <div class="lineage-doc"><span class="lineage-kind mono">source</span><strong>Temperatures</strong></div>
+        <ul class="lineage-data mono"><li>every node, every step of chapter 1</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> The thermal cycles drive the expansion; no new assumption about the heat</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Stiffness and strength over temperature</strong></div>
+        <ul class="lineage-data mono"><li>E(T), yield(T) · fy 355 MPa at 20 °C · ν 0.3</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Steel curves of the fire standard; nominal yield strength of S355, no mill certificate</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Thermal expansion</strong></div>
+        <ul class="lineage-data mono"><li>α(T) without the step at the phase change</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Thermal strain only: the volume change of the transformation is left out</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Hardening</strong></div>
+        <ul class="lineage-data mono"><li>none beyond 2 % strain</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Steel flows at the yield strength once it yields</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Melt and hot steel</strong></div>
+        <ul class="lineage-data mono"><li>1 % of stiffness and strength above 1200 °C</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> The molten steel as a very soft solid; it does not flow</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Weld metal and clamping</strong></div>
+        <ul class="lineage-data mono"><li>weld metal = plate · free plate</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> No fixture, the joint joined from the start, cooled to 20 °C at the end</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap evidence-grid">
+    <div>
+      <p class="eyebrow">The evidence</p>
+      <h2 class="title">Balanced, and close to the hand estimates.</h2>
+      <p class="lead">Residual stress has no outside load, so it must balance in every section. The locked-in force and the shrinkage are checked against hand estimates, the material against the standard on a single element.</p>
+    </div>
+    <article class="dossier">
+      <div class="dossier-head mono"><span>Checks</span><span>Residual stress</span></div>
+      <ul class="evidence-list">
+        <li><span>Material on one element against EN 1993-1-2</span><strong class="mono">exact at 100 °C, 0.8 % at 600 °C</strong></li>
+        <li><span>No outside load: forces and moments in every section</span><strong class="mono">balance to ≤ 0.1 %</strong></li>
+        <li><span>Locked-in force against a hand estimate</span><strong class="mono">167 vs 202 kN (-17 %)</strong></li>
+        <li><span>Shrinkage along the weld (F·L/EA) and across (upper bound)</span><strong class="mono">0.041 vs 0.050 mm · 0.19 ≤ 0.30 mm</strong></li>
+        <li><span>Load step halved (2 mm grid)</span><strong class="mono">largest change 2.1 %</strong></li>
+        <li><span>Grid 2 mm → 1 mm</span><strong class="mono">largest change 6 % (fusion zone)</strong></li>
+        <li><span>Other element type (2 mm grid)</span><strong class="mono">global ≤ 2 %, locally 10 %</strong></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="note assumptions">Assumptions: thermal strain only, without the volume change of the phase transformation, which lowers the tension in the weld zone. Nominal yield strength (355&nbsp;MPa, no mill certificate), no hardening beyond 2&nbsp;% strain, weld metal and heat-affected zone as strong as the plate. Free plate without fixture, the joint joined from the start. Stress values next to the start and end of the weld and at the plate ends are extrapolated and not assessed. The temperatures are those of chapter 1, with its assumed heat source. 1 mm grid, 7800 quadratic elements, 180 load steps.</p>
+  </div>
+</section>
+
+<section class="block chapter-next">
+  <div class="wrap">
+    <a class="chapter-card" href="/process-simulation/">
+      <span class="label">All 3 chapters</span>
+      <strong>Process simulation: from weld parameters to hardness, residual stress and distortion.</strong>
+      <span class="chapter-text">Weld thermal, microstructure and residual stress on one page, with what comes next.</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
+      <h2>Need to know how far your welded part distorts? Send us your welding procedure.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
+    </div>
+    <a class="button" href="/contact/">Become a pilot partner</a>
+  </div>
+</section>
+
+
+<script>
+(function () {
+  var S = {"fy":355.0,"mesh":"1 mm grid","elements":7800,"nodes":36430,"elementType":"C3D20R","steps":180,"sxMid":454,"syMid":219,"sxTop":[336,371],"sxSection":[-160,465],"sySection":[-87,336],"yTension":17,"misesProbes":[354,355],"biaxMax":410,"force":167,"forceHand":202,"forcePct":-17,"angle":0.89,"angleBoth":1.78,"edgeRise":1.17,"shrinkAcross":0.19,"shrinkAcrossBound":0.3,"shrinkAlong":0.041,"shrinkAlongHand":0.05,"bow":"0.20","probes":[{"y":0,"zone":"fusion zone","peak":2519,"sxMin":-340,"sx":376,"sy":49,"mises":355,"peeq":8.9},{"y":6,"zone":"coarse-grain HAZ","peak":1475,"sxMin":-287,"sx":394,"sy":112,"mises":355,"peeq":9.4},{"y":7,"zone":"fine-grain HAZ","peak":1099,"sxMin":-275,"sx":406,"sy":146,"mises":355,"peeq":4.5},{"y":8,"zone":"intercritical HAZ","peak":824,"sxMin":-273,"sx":401,"sy":180,"mises":354,"peeq":2.2},{"y":10,"zone":"base metal","peak":549,"sxMin":-287,"sx":398,"sy":259,"mises":355,"peeq":1.0}],"fy420":{"fy":420,"sxMid":[436,517],"force":[166,166],"angle":[0.88,0.89],"shrinkAcross":[0.19,0.18],"probes":[[384,416],[447,488]],"change":{"sxMid":"+19 %","force":"+0 %","angle":"+1 %","shrinkAcross":"-5 %","probes":"+17 %"}}};
+  var ns = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $('st-paths'), L = 72, R = 650, B = 396, T = 16, X1 = 1500, YL = 450;
+  var px = function (x) { return L + Math.min(Math.max(x, 0), X1) / X1 * (R - L); };
+  var py = function (y) { return B - (Math.max(Math.min(y, YL), -YL) + YL) / (2 * YL) * (B - T); };
+  function el(name, attrs, text) {
+    var n = document.createElementNS(ns, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text) n.textContent = text;
+    svg.appendChild(n); return n;
+  }
+  [-400, -200, 0, 200, 400].forEach(function (v) {
+    el('line', { x1: L, x2: R, y1: py(v), y2: py(v), class: 'grid' });
+    el('text', { x: L - 10, y: py(v) + 4, 'text-anchor': 'end' }, (v > 0 ? '+' : '') + v);
+  });
+  el('text', { x: L - 10, y: T - 2, 'text-anchor': 'end' }, 'MPa');
+  [0, 300, 600, 900, 1200, 1500].forEach(function (v) { el('text', { x: px(v), y: B + 24, 'text-anchor': 'middle' }, v === 1500 ? '1500 °C' : String(v)); });
+  el('text', { x: px(1120), y: py(150), class: 'ps-ref-label' }, '↑ tension');
+  el('text', { x: px(1120), y: py(-150) + 12, class: 'ps-ref-label' }, '↓ compression');
+  var nowLine = el('line', { y1: T, y2: B, class: 'ps-now-line' });
+  var curves = [], dots = [], rows = Array.prototype.slice.call(document.querySelectorAll('#st-table tbody tr'));
+  var slider = $('st-step'), play = $('st-play'), D = null, timer = null;
+
+  function what(t) {
+    if (t < 11) return 'The arc approaches the section. The plate is cold and free of stress.';
+    if (t < 15.5) return 'Heating: the hot spot wants to expand and the cold plate around it holds it back. It goes into compression until the falling yield strength caps it.';
+    if (t < 30) return 'Above about 900 °C the steel is soft and carries almost no stress. On cooling, the steel that was squeezed wants to shrink and is held back: it goes into tension.';
+    if (t < 400) return 'The yield strength comes back as the steel cools, and the tension climbs with it.';
+    return 'Back at room temperature, every point near the weld is in tension at about the yield strength. That stress stays in the part.';
+  }
+  function fmt(t) { return (t < 100 ? t.toFixed(1) : Math.round(t)) + ' s'; }
+  function show() {
+    if (!D) return;
+    var s = +slider.value, t = D.t[s];
+    $('st-t-v').textContent = fmt(t);
+    $('st-what').textContent = what(t);
+    $('st-angle').textContent = D.angle[s].toFixed(2) + '°';
+    S.probes.forEach(function (q, k) {
+      var pts = [], mn = 0;
+      for (var j = 0; j <= s; j++) {
+        pts.push(px(D.T[k][j]).toFixed(1) + ',' + py(D.sx[k][j]).toFixed(1));
+        mn = Math.min(mn, D.sx[k][j]);
+      }
+      curves[k].setAttribute('points', pts.join(' '));
+      dots[k].setAttribute('cx', px(D.T[k][s])); dots[k].setAttribute('cy', py(D.sx[k][s]));
+      var r = rows[k], Tn = D.T[k][s];
+      r.querySelector('.st-temp').textContent = (Tn >= 1500 ? '≥ 1500' : Math.round(Tn)) + ' °C';
+      r.querySelector('.st-sx').textContent = Math.round(D.sx[k][s]) + ' MPa';
+      r.querySelector('.st-min').textContent = Math.round(mn) + ' MPa';
+      r.querySelector('.st-pe').textContent = D.peeq[k][s].toFixed(1) + ' %';
+    });
+    var T1 = D.T[0][s];
+    nowLine.setAttribute('x1', px(T1)); nowLine.setAttribute('x2', px(T1));
+    nowLine.style.display = s === D.t.length - 1 ? 'none' : '';
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
+  play.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (+slider.value >= +slider.max) slider.value = slider.min;
+    play.textContent = 'Pause';
+    timer = setInterval(function () {
+      if (+slider.value >= +slider.max) { stop(); return; }
+      slider.value = +slider.value + 1; show();
+    }, 90);
+  });
+  slider.addEventListener('input', function () { stop(); show(); });
+  fetch('/assets/data/weld-stress.json').then(function (r) { return r.json(); }).then(function (d) {
+    D = d;
+    var up = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(q.fy).toFixed(1); });
+    var dn = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(-q.fy).toFixed(1); });
+    var band = el('polygon', { points: up.concat(dn.slice().reverse()).join(' '), class: 'ps-band' });
+    svg.insertBefore(band, nowLine);
+    el('polyline', { points: up.join(' '), class: 'ps-ref', fill: 'none' });
+    el('polyline', { points: dn.join(' '), class: 'ps-ref', fill: 'none' });
+    el('text', { x: px(520), y: py(300), class: 'ps-ref-label' }, '+ yield strength');
+    el('text', { x: px(520), y: py(-300) + 12, class: 'ps-ref-label' }, '− yield strength');
+    S.probes.forEach(function (q, k) {
+      curves.push(el('polyline', { class: 'ps-probe', style: 'stroke:var(--p' + (k + 1) + ')' }));
+    });
+    S.probes.forEach(function (q, k) {
+      dots.push(el('circle', { r: 6, class: 'ps-probe-dot', style: 'fill:var(--p' + (k + 1) + ')' }));
+    });
+    slider.min = 0; slider.max = d.t.length - 1; slider.value = d.t.length - 1;
+    show();
+  });
+})();
+</script>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span class="foot-brand"><svg class="foot-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+Dr.-Ing. Daniel M. Kraetschmer · SPDM Technologies</span>
+      <ul>
+        
+        <li><a href="https://github.com/DanielKraetschmer" rel="noopener">GitHub</a></li>
+        
+        <li><a href="https://x.com/krae_dan" rel="noopener">X</a></li>
+        
+        <li><a href="mailto:daniel.kraetschmer@spdm-tech.de">Email</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <p class="foot-status">SPDM Tech is in its build-up phase. The results shown come from our own demonstration parts and public data. <a href="/about/#where-we-are">Where we are</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle'), meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      function show() { btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
+      show();
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        meta.setAttribute('content', light ? '#f4f5f7' : '#0a0d12');
+        try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
+</body>
+</html>
