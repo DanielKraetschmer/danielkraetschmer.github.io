@@ -113,11 +113,11 @@
   <div class="wrap">
     <p class="eyebrow">Why the stress stays · follow five points</p>
     <h2 class="title">Pushed into compression, pulled into tension.</h2>
-    <p class="lead mor-lead">The same five points as in <a href="/weld-microstructure/#try-it">chapter 2</a>, on the top face halfway along the weld. The chart shows the stress along the weld against the temperature of each point. The dashed lines are the yield strength: it drops as the steel heats up and comes back as it cools, and the stress cannot go beyond it.</p>
+    <p class="lead mor-lead">The same five points as in <a href="/weld-microstructure/#try-it">chapter 2</a>, on the top face halfway along the weld. The chart shows the stress along the weld against the temperature of each point. Both limits of the steel drop as it heats up and come back as it cools: hot steel starts to yield at the dotted line and hardens up to the dashed line, the yield strength at 2&nbsp;% strain. The limits apply to the combined stress (von Mises). The stress along the weld alone ends above the dashed line, because there is tension across the weld as well.</p>
     <div class="ps-try">
       <figure class="mor-chart-figure">
         <svg class="heat-curve ps-chart" id="st-paths" viewBox="0 0 700 440" role="img" aria-label="Stress along the weld against temperature at the five points, with the yield strength as a limit"></svg>
-        <p class="mor-legend">Heating runs to the right, cooling back to the left · dashed: ± yield strength over temperature</p>
+        <p class="mor-legend">Heating runs to the right, cooling back to the left · dashed: ± yield strength at 2&nbsp;% strain · dotted: ± start of yielding (proportional limit)</p>
       </figure>
       <div class="mor-controls">
         <label class="range"><span>Time since the arc started: <b class="mono" id="st-t-v"></b></span><input type="range" id="st-step" min="0" max="1" step="1" value="0"></label>
@@ -279,8 +279,8 @@
       </li>
       <li class="is-assumed">
         <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Hardening</strong></div>
-        <ul class="lineage-data mono"><li>none beyond 2 % strain</li></ul>
-        <div class="lineage-model"><span aria-hidden="true">→</span> Steel flows at the yield strength once it yields</div>
+        <ul class="lineage-data mono"><li>isotropic · none beyond 2 % strain</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> When hot, steel starts to yield at the proportional limit and hardens up to the yield strength at 2 % strain; strain from compression also raises the limit in tension</div>
       </li>
       <li class="is-assumed">
         <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Melt and hot steel</strong></div>
@@ -320,7 +320,7 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="note assumptions">Assumptions: thermal strain only, without the volume change of the phase transformation, which lowers the tension in the weld zone. Nominal yield strength (355&nbsp;MPa, no mill certificate), no hardening beyond 2&nbsp;% strain, weld metal and heat-affected zone as strong as the plate. Free plate without fixture, the joint joined from the start. Stress values next to the start and end of the weld and at the plate ends are extrapolated and not assessed. The temperatures are those of chapter 1, with its assumed heat source. 1 mm grid, 7800 quadratic elements, 180 load steps.</p>
+    <p class="note assumptions">Assumptions: thermal strain only, without the volume change of the phase transformation, which lowers the tension in the weld zone. Nominal yield strength (355&nbsp;MPa, no mill certificate), isotropic hardening up to 2&nbsp;% strain and none beyond (strain from compression also raises the limit in tension), weld metal and heat-affected zone as strong as the plate. Free plate without fixture, the joint joined from the start. Stress values next to the start and end of the weld and at the plate ends are extrapolated and not assessed. The temperatures are those of chapter 1, with its assumed heat source. 1 mm grid, 7800 quadratic elements, 180 load steps.</p>
   </div>
 </section>
 
@@ -419,12 +419,18 @@
     D = d;
     var up = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(q.fy).toFixed(1); });
     var dn = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(-q.fy).toFixed(1); });
+    var pu = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(q.fp).toFixed(1); });
+    var pd = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(-q.fp).toFixed(1); });
     var band = el('polygon', { points: up.concat(dn.slice().reverse()).join(' '), class: 'ps-band' });
     svg.insertBefore(band, nowLine);
+    [pu, pd].forEach(function (pts) {
+      var line = el('polyline', { points: pts.join(' '), class: 'ps-ref', fill: 'none', style: 'stroke-dasharray:1 4;stroke-linecap:round;stroke-width:1.6' });
+      svg.insertBefore(line, nowLine);
+    });
     el('polyline', { points: up.join(' '), class: 'ps-ref', fill: 'none' });
     el('polyline', { points: dn.join(' '), class: 'ps-ref', fill: 'none' });
-    el('text', { x: px(520), y: py(300), class: 'ps-ref-label' }, '+ yield strength');
-    el('text', { x: px(520), y: py(-300) + 12, class: 'ps-ref-label' }, '− yield strength');
+    el('text', { x: px(520), y: py(300), class: 'ps-ref-label' }, '+ yield strength, 2 %');
+    el('text', { x: px(520), y: py(-300) + 12, class: 'ps-ref-label' }, '− yield strength, 2 %');
     S.probes.forEach(function (q, k) {
       curves.push(el('polyline', { class: 'ps-probe', style: 'stroke:var(--p' + (k + 1) + ')' }));
     });
