@@ -78,6 +78,7 @@
       <li><a href="/weld-thermal/"><span class="mono">1</span> Weld thermal</a></li>
       <li><a href="/weld-microstructure/"><span class="mono">2</span> Microstructure and hardness</a></li>
       <li><a href="/weld-residual-stress/" aria-current="page"><span class="mono">3</span> Residual stress and distortion</a></li>
+      <li><a href="/weld-phase-change/"><span class="mono">4</span> Phase change and the harder weld zone</a></li>
     </ol>
   </div>
 </nav>
@@ -260,7 +261,7 @@
   <div class="wrap">
     <p class="eyebrow">Inputs and where they come from</p>
     <h2 class="title">Standard steel curves, one simplification on purpose.</h2>
-    <p class="lead mor-lead">The transformation of the steel also changes its volume, and that lowers the tension in the weld zone. This chapter leaves it out on purpose: thermal strain only, a common first step. It is the next step of the model.</p>
+    <p class="lead mor-lead">The transformation of the steel also changes its volume, and the transformed steel is harder. This chapter leaves both out on purpose: thermal strain only, a common first step. <a href="/weld-phase-change/">Chapter 4</a> adds them.</p>
     <ol class="lineage">
       <li class="is-source">
         <div class="lineage-doc"><span class="lineage-kind mono">source</span><strong>Temperatures</strong></div>
@@ -320,16 +321,16 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="note assumptions">Assumptions: thermal strain only, without the volume change of the phase transformation, which lowers the tension in the weld zone. Nominal yield strength (355&nbsp;MPa, no mill certificate), isotropic hardening up to 2&nbsp;% strain and none beyond (strain from compression also raises the limit in tension), weld metal and heat-affected zone as strong as the plate. Free plate without fixture, the joint joined from the start. Stress values next to the start and end of the weld and at the plate ends are extrapolated and not assessed. The temperatures are those of chapter 1, with its assumed heat source. 1 mm grid, 7800 quadratic elements, 180 load steps.</p>
+    <p class="note assumptions">Assumptions: thermal strain only, without the volume change of the phase transformation and the harder weld zone (both in chapter 4). Nominal yield strength (355&nbsp;MPa, no mill certificate), isotropic hardening up to 2&nbsp;% strain and none beyond (strain from compression also raises the limit in tension), weld metal and heat-affected zone as strong as the plate. Free plate without fixture, the joint joined from the start. Stress values next to the start and end of the weld and at the plate ends are extrapolated and not assessed. The temperatures are those of chapter 1, with its assumed heat source. 1 mm grid, 7800 quadratic elements, 180 load steps.</p>
   </div>
 </section>
 
 <section class="block chapter-next">
   <div class="wrap">
-    <a class="chapter-card" href="/process-simulation/">
-      <span class="label">All 3 chapters</span>
-      <strong>Process simulation: from weld parameters to hardness, residual stress and distortion.</strong>
-      <span class="chapter-text">Weld thermal, microstructure and residual stress on one page, with what comes next.</span>
+    <a class="chapter-card" href="/weld-phase-change/">
+      <span class="label">Next chapter · 4 of 4</span>
+      <strong>Phase change and the harder weld zone: One pass, a different steel in the weld zone.</strong>
+      <span class="chapter-text">The phases and hardness of chapter 2 in the stress model. The volume change reduces the angle; the harder steel almost doubles the stress in the weld zone.</span>
     </a>
   </div>
 </section>

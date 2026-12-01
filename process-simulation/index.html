@@ -19,8 +19,8 @@
 <meta property="og:title" content="Process Simulation" />
 <meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in three chapters." />
-<meta name="twitter:description" property="og:description" content="From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in three chapters." />
+<meta name="description" content="From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in four chapters." />
+<meta name="twitter:description" property="og:description" content="From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in four chapters." />
 <link rel="canonical" href="https://www.spdm-tech.de/process-simulation/" />
 <meta property="og:url" content="https://www.spdm-tech.de/process-simulation/" />
 <meta property="og:site_name" content="SPDM Technologies" />
@@ -32,7 +32,7 @@
 <meta name="twitter:site" content="@krae_dan" />
 <meta name="twitter:creator" content="@krae_dan" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in three chapters.","headline":"Process Simulation","image":"https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/process-simulation/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From weld parameters to hardness, residual stress and distortion. A welding pass simulated from the heat source to the phases, hardness and residual stress it leaves behind, in four chapters.","headline":"Process Simulation","image":"https://www.spdm-tech.de/images/weld/weld-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/process-simulation/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -101,7 +101,7 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="eyebrow">Three chapters</p>
+    <p class="eyebrow">Four chapters</p>
     <h2 class="title">From the heat to the hardness and the stress.</h2>
     <ol class="el-chain">
       <li>
@@ -140,11 +140,23 @@
           <p class="cap-figure"><strong>167&nbsp;kN&nbsp;vs&nbsp;202&nbsp;kN</strong><span>Locked-in force against a hand estimate</span></p>
         </div>
       </li>
+      <li>
+        <a class="el-media ps-frame" href="/weld-phase-change/" tabindex="-1" aria-hidden="true">
+          <img src="/images/weld/weld-phase-yield-480.webp" srcset="/images/weld/weld-phase-yield-480.webp 480w" sizes="(max-width: 960px) 90vw, 300px" alt="" width="1160" height="510" loading="lazy" decoding="async">
+
+        </a>
+        <div class="el-body">
+          <p class="label">Chapter 4 · Phase change and the harder weld zone</p>
+          <h3><a href="/weld-phase-change/">One pass, a different steel in the weld zone.</a></h3>
+          <p>The phases and hardness of chapter 2 in the stress model. The volume change reduces the angle; the harder steel almost doubles the stress in the weld zone.</p>
+          <p class="cap-figure"><strong>376&nbsp;→&nbsp;720&nbsp;MPa</strong><span>Residual stress in the fusion zone with the harder steel</span></p>
+        </div>
+      </li>
       <li class="is-next">
         <div class="el-body">
           <p class="label">Next · not shown yet</p>
-          <h3>Phase transformation, several passes, heat treatment.</h3>
-          <p>The volume change of the transformation in the stress model, then multi-pass welds, clamping and other processes such as heat treatment.</p>
+          <h3>Several passes, the real filler metal, heat treatment.</h3>
+          <p>Multi-pass welds that temper the earlier passes, the weld metal from its certificate, clamping, and other processes such as heat treatment.</p>
         </div>
       </li>
     </ol>
@@ -155,7 +167,7 @@
   <div class="wrap">
     <p class="eyebrow">Questions it answers</p>
     <h2 class="title">From the welding procedure to the hardness test.</h2>
-    <div class="two three">
+    <div class="two">
       <article class="field is-pcb">
         <p class="eyebrow">Chapter 1</p>
         <h3>How big is the melt pool, and how fast does it cool?</h3>
@@ -174,6 +186,12 @@
         <p class="field-text">Angle, shrinkage and the stress that stays in the weld. Follow five points from compression to tension on the page.</p>
         <a class="team-link" href="/weld-residual-stress/#try-it">Follow the stress</a>
       </article>
+      <article class="field is-pcb">
+        <p class="eyebrow">Chapter 4</p>
+        <h3>What does the harder weld zone do to the stress?</h3>
+        <p class="field-text">The volume change of the transformation and the strength of the harder steel, switched on one at a time.</p>
+        <a class="team-link" href="/weld-phase-change/#try-it">Compare the models</a>
+      </article>
     </div>
   </div>
 </section>
@@ -181,8 +199,8 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">The whole story</p>
-    <h2 class="title">One weld pass in two short films.</h2>
-    <div class="two">
+    <h2 class="title">One weld pass in three short films.</h2>
+    <div class="two three">
       <figure class="cm-figure">
         <video class="promo-video" controls preload="none" playsinline poster="/images/weld/weld-reel-poster.jpg" width="1280" height="720">
           <source src="/images/weld/weld-reel-720.mp4" type="video/mp4">
@@ -194,6 +212,12 @@
           <source src="/images/weld/weld-stress-reel-720.mp4" type="video/mp4">
         </video>
         <figcaption>Residual stress and distortion: chapter 3</figcaption>
+      </figure>
+      <figure class="cm-figure">
+        <video class="promo-video" controls preload="none" playsinline poster="/images/weld/weld-phase-reel-poster.jpg" width="1280" height="720">
+          <source src="/images/weld/weld-phase-reel-720.mp4" type="video/mp4">
+        </video>
+        <figcaption>Phase change and the harder weld zone: chapter 4</figcaption>
       </figure>
     </div>
   </div>
@@ -217,6 +241,8 @@
         <li><span>2 · Grid and transformation step</span><strong class="mono">≤ 4.7 %, ≤ 0.7 HV</strong></li>
         <li><span>3 · Forces and moments in every section</span><strong class="mono">balance to ≤ 0.1 %</strong></li>
         <li><span>3 · Locked-in force against a hand estimate</span><strong class="mono">167 vs 202 kN (-17 %)</strong></li>
+        <li><span>4 · Phase switch on one element</span><strong class="mono">1030 MPa = the yield it was given</strong></li>
+        <li><span>4 · Locked-in force with the harder zone</span><strong class="mono">189 vs 202 kN (-6 %)</strong></li>
       </ul>
     </article>
   </div>
@@ -224,7 +250,7 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="note assumptions">Assumptions: the process values (30&nbsp;V, 300&nbsp;A, 300&nbsp;mm/min), the shape of the heat source and the chemical composition are typical values, not measured; the heat source is not yet calibrated against a macro section of a real weld. Thermal properties of the steel and the arc efficiency are standard values. The transformation kinetics is a published model from the composition. The residual stress uses thermal strain only and the nominal yield strength of the steel; the details are in chapter 3.</p>
+    <p class="note assumptions">Assumptions: the process values (30&nbsp;V, 300&nbsp;A, 300&nbsp;mm/min), the shape of the heat source and the chemical composition are typical values, not measured; the heat source is not yet calibrated against a macro section of a real weld. Thermal properties of the steel and the arc efficiency are standard values. The transformation kinetics is a published model from the composition. The residual stress uses the nominal yield strength of the plate; chapter 3 uses thermal strain only, chapter 4 adds the phase change and a yield strength from the hardness, an upper estimate in the weld metal.</p>
   </div>
 </section>
 

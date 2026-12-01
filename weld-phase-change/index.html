@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0d12" />
+  <script>
+    /* Dark is the default; light only when the visitor chose it with the header toggle. */
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f5f7'); } } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/images/logo/spdm-tech-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/spdm-tech-favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/logo/spdm-tech-icon-180.png">
+  <link href="/assets/css/site.css" rel="stylesheet">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Weld Phase Change and the Harder Weld Zone | SPDM Technologies</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Weld Phase Change and the Harder Weld Zone" />
+<meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The phases and hardness of an S355 butt weld in the stress model. The volume change of the transformation reduces the angular distortion; the harder weld zone almost doubles the residual stress there." />
+<meta name="twitter:description" property="og:description" content="The phases and hardness of an S355 butt weld in the stress model. The volume change of the transformation reduces the angular distortion; the harder weld zone almost doubles the residual stress there." />
+<link rel="canonical" href="https://www.spdm-tech.de/weld-phase-change/" />
+<meta property="og:url" content="https://www.spdm-tech.de/weld-phase-change/" />
+<meta property="og:site_name" content="SPDM Technologies" />
+<meta property="og:image" content="https://www.spdm-tech.de/images/weld/weld-phase-reel-poster.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.spdm-tech.de/images/weld/weld-phase-reel-poster.jpg" />
+<meta name="twitter:title" content="Weld Phase Change and the Harder Weld Zone" />
+<meta name="twitter:site" content="@krae_dan" />
+<meta name="twitter:creator" content="@krae_dan" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"The phases and hardness of an S355 butt weld in the stress model. The volume change of the transformation reduces the angular distortion; the harder weld zone almost doubles the residual stress there.","headline":"Weld Phase Change and the Harder Weld Zone","image":"https://www.spdm-tech.de/images/weld/weld-phase-reel-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/weld-phase-change/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand lockup" href="/" aria-label="SPDM Tech, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+<span class="word"><b>SPDM</b> <i>Tech</i></span></a>
+      <nav class="site-nav" aria-label="Main">
+        
+        <ul>
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/capabilities/" aria-current="true">Capabilities</a></li>
+          
+          <li><a href="/team/">Team</a></li>
+          
+          <li><a href="/about/">About</a></li>
+          
+          <li><a href="/contact/">Contact</a></li>
+          
+          <li><a href="/impressum/">Impressum</a></li>
+          
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode" title="Switch between dark and light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+
+
+<nav class="chapter-bar" aria-label="Chapters of Process simulation">
+  <div class="wrap">
+    <a class="chapter-home" href="/process-simulation/">Process simulation</a>
+    <ol>
+      <li><a href="/weld-thermal/"><span class="mono">1</span> Weld thermal</a></li>
+      <li><a href="/weld-microstructure/"><span class="mono">2</span> Microstructure and hardness</a></li>
+      <li><a href="/weld-residual-stress/"><span class="mono">3</span> Residual stress and distortion</a></li>
+      <li><a href="/weld-phase-change/" aria-current="page"><span class="mono">4</span> Phase change and the harder weld zone</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chapter 4 · Phase change and the harder weld zone</p>
+      <h1>One pass, a different steel in the weld zone.</h1>
+      <p class="lead"><a href="/weld-microstructure/">Chapter 2</a> found bainite and some martensite next to the weld, up to 308&nbsp;HV. <a href="/weld-residual-stress/">Chapter 3</a> left that out on purpose. Here it goes into the stress model twice: the steel changes its volume as it transforms, and the harder steel is stronger.</p>
+      <a class="button" href="/contact/">Talk to us</a>
+    </div>
+    <figure class="board-figure ps-hero">
+      <div class="ps-frame"><img src="/images/weld/weld-phase-yield-1160.webp" srcset="/images/weld/weld-phase-yield-480.webp 480w, /images/weld/weld-phase-yield-900.webp 900w, /images/weld/weld-phase-yield-1160.webp 1160w" sizes="(max-width: 960px) 100vw, 640px" alt="Cross-section of the weld coloured by the yield strength at room temperature: a half-round zone of stronger steel at the weld, the plate around it at its nominal strength" width="1160" height="510" decoding="async">
+</div>
+      <figcaption>Yield strength at 20&nbsp;°C in the section x&nbsp;=&nbsp;76&nbsp;mm, from the hardness of chapter 2: up to 763&nbsp;MPa in the weld zone, 2.2&nbsp;× the plate.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block key-figures-block">
+  <div class="wrap">
+    <ul class="credentials">
+      <li><strong>−13&nbsp;%</strong><span>Angular distortion from the volume change: 0.89° → 0.77° per plate</span></li>
+      <li><strong>×&nbsp;1.9</strong><span>Residual stress in the fusion zone with the harder steel: 376 → 720&nbsp;MPa</span></li>
+      <li><strong>763&nbsp;MPa</strong><span>Yield strength of the hardest weld-zone steel, 2.2&nbsp;× the plate; an upper estimate</span></li>
+      <li><strong>167&nbsp;→&nbsp;189&nbsp;kN</strong><span>Force locked in along the weld; a hand estimate gives 202&nbsp;kN</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="try-it">
+  <div class="wrap">
+    <p class="eyebrow">Why the stress goes higher · follow five points</p>
+    <h2 class="title">Same heat, stronger steel, more tension.</h2>
+    <p class="lead mor-lead">The same five points as in <a href="/weld-residual-stress/#try-it">chapter 3</a>: the stress along the weld against the temperature of each point. Switch between the three models. With the volume change, the fusion zone loses some tension while it transforms at about 500–400&nbsp;°C, then cooling builds it up again. With the harder steel, it keeps climbing past the plate's yield strength up to the strength of its own hardness, marked on the left.</p>
+    <div class="presets" id="ph-model" role="group" aria-label="Model">
+      <button class="tab" type="button" data-run="thermal" aria-pressed="false">Thermal strain only (chapter 3)</button>
+      <button class="tab" type="button" data-run="transf" aria-pressed="false">+ volume change</button>
+      <button class="tab" type="button" data-run="harder" aria-pressed="true">+ harder weld zone</button>
+    </div>
+    <div class="ps-try">
+      <figure class="mor-chart-figure">
+        <svg class="heat-curve ps-chart" id="ph-paths" viewBox="0 0 700 440" role="img" aria-label="Stress along the weld against temperature at the five points, for the chosen model"></svg>
+        <p class="mor-legend">Heating runs to the right, cooling back to the left · band: ± yield strength of the plate at 2&nbsp;% strain · thin dashed: thermal strain only · marks at 20&nbsp;°C: yield strength of each point's hardness</p>
+      </figure>
+      <div class="mor-controls">
+        <label class="range"><span>Time since the arc started: <b class="mono" id="ph-t-v"></b></span><input type="range" id="ph-step" min="0" max="1" step="1" value="0"></label>
+        <button class="button ps-play" type="button" id="ph-play">Play</button>
+        <dl class="mor-times cm-steady"><dt>Angular distortion per plate</dt><dd class="mono is-hot" id="ph-angle"></dd></dl>
+        <p class="meaning small" id="ph-what"></p>
+      </div>
+    </div>
+    <div class="ps-table-wrap">
+      <table class="ps-table" id="ph-table">
+        <thead><tr><th>#</th><th>From joint</th><th>Zone (chapter 2)</th><th>Hardness</th><th>Yield at 20&nbsp;°C</th><th>Now</th><th>Stress now</th><th>After cooling</th></tr></thead>
+        <tbody>
+          <tr style="--p:var(--p1)">
+            <td><span class="ps-num mono">1</span></td>
+            <td class="mono">0 mm</td>
+            <td>fusion zone</td>
+            <td class="mono">308 HV</td>
+            <td class="mono">763 MPa</td>
+            <td class="mono ph-temp"></td>
+            <td class="mono ph-sx"></td>
+            <td class="mono ph-end"></td>
+          </tr>
+          <tr style="--p:var(--p2)">
+            <td><span class="ps-num mono">2</span></td>
+            <td class="mono">6 mm</td>
+            <td>coarse-grain HAZ</td>
+            <td class="mono">285 HV</td>
+            <td class="mono">700 MPa</td>
+            <td class="mono ph-temp"></td>
+            <td class="mono ph-sx"></td>
+            <td class="mono ph-end"></td>
+          </tr>
+          <tr style="--p:var(--p3)">
+            <td><span class="ps-num mono">3</span></td>
+            <td class="mono">7 mm</td>
+            <td>fine-grain HAZ</td>
+            <td class="mono">230 HV</td>
+            <td class="mono">547 MPa</td>
+            <td class="mono ph-temp"></td>
+            <td class="mono ph-sx"></td>
+            <td class="mono ph-end"></td>
+          </tr>
+          <tr style="--p:var(--p4)">
+            <td><span class="ps-num mono">4</span></td>
+            <td class="mono">8 mm</td>
+            <td>intercritical HAZ</td>
+            <td class="mono">196 HV</td>
+            <td class="mono">454 MPa</td>
+            <td class="mono ph-temp"></td>
+            <td class="mono ph-sx"></td>
+            <td class="mono ph-end"></td>
+          </tr>
+          <tr style="--p:var(--p5)">
+            <td><span class="ps-num mono">5</span></td>
+            <td class="mono">10 mm</td>
+            <td>base metal</td>
+            <td class="mono">160 HV</td>
+            <td class="mono">355 MPa</td>
+            <td class="mono ph-temp"></td>
+            <td class="mono ph-sx"></td>
+            <td class="mono ph-end"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The result · at 20&nbsp;°C, step by step</p>
+    <h2 class="title">The volume change straightens, the harder zone tightens.</h2>
+    <div class="two three">
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-phase-step1-1100.webp" srcset="/images/weld/weld-phase-step1-600.webp 600w, /images/weld/weld-phase-step1-1100.webp 1100w" sizes="(max-width: 960px) 100vw, 400px" alt="The cooled plate cut open, coloured by the stress along the weld, thermal strain only" width="1100" height="700" loading="lazy" decoding="async">
+</div>
+        <figcaption>Thermal strain only (chapter 3): 376–399&nbsp;MPa on top of the weld.</figcaption>
+      </figure>
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-phase-step2-1100.webp" srcset="/images/weld/weld-phase-step2-600.webp 600w, /images/weld/weld-phase-step2-1100.webp 1100w" sizes="(max-width: 960px) 100vw, 400px" alt="The same cut with the volume change of the transformation: almost the same stress" width="1100" height="700" loading="lazy" decoding="async">
+</div>
+        <figcaption>+ volume change: 367–394&nbsp;MPa, almost the same stress, 13&nbsp;% less angle.</figcaption>
+      </figure>
+      <figure class="cm-figure">
+        <div class="cm-frame ps-frame"><img src="/images/weld/weld-phase-step3-1100.webp" srcset="/images/weld/weld-phase-step3-600.webp 600w, /images/weld/weld-phase-step3-1100.webp 1100w" sizes="(max-width: 960px) 100vw, 400px" alt="The same cut with the harder weld zone: a brighter, stronger band of tension along the weld" width="1100" height="700" loading="lazy" decoding="async">
+</div>
+        <figcaption>+ harder weld zone: 648–776&nbsp;MPa, the tension follows the local yield strength.</figcaption>
+      </figure>
+    </div>
+    <div class="ps-table-wrap">
+      <table class="ps-table st-compare">
+        <thead><tr><th>Result</th><th>Thermal strain only</th><th>+ volume change</th><th>+ harder weld zone</th></tr></thead>
+        <tbody>
+          <tr><td>Tension on top of the weld</td><td class="mono">376–399 MPa</td><td class="mono">367–394 MPa</td><td class="mono is-hot">648–776 MPa</td></tr>
+          <tr><td>Tension along the weld, mid-thickness</td><td class="mono">454 MPa</td><td class="mono">442 MPa</td><td class="mono is-hot">528 MPa</td></tr>
+          <tr><td>Combined stress (von Mises) in the weld</td><td class="mono">361 MPa</td><td class="mono">359 MPa</td><td class="mono is-hot">757 MPa</td></tr>
+          <tr><td>Force locked in along the weld</td><td class="mono">167 kN</td><td class="mono">167 kN</td><td class="mono">189 kN</td></tr>
+          <tr><td>Angle per plate</td><td class="mono">0.89°</td><td class="mono is-hot">0.77°</td><td class="mono">0.76°</td></tr>
+          <tr><td>Shrinkage across the weld</td><td class="mono">0.19 mm</td><td class="mono">0.17 mm</td><td class="mono">0.16 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meaning">The volume change happens hot, at about 500–400&nbsp;°C. Below that the steel shrinks and is held back as before, so the residual stress ends up nearly where it was. It does reduce the angle, because the top of the weld expands while it transforms. The harder steel is what raises the stress: near the weld the residual stress follows the yield strength of each point. Top of the weld: element means over the middle of the weld, x&nbsp;=&nbsp;60–110&nbsp;mm.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">What it means</p>
+    <h2 class="title">For the distortion the volume change, for the stress the real weld metal.</h2>
+    <div class="two">
+      <article class="field is-eng">
+        <h3>Distortion</h3>
+        <p class="field-text">The volume change reduces the angle by 13&nbsp;%. The harder zone changes it by only another 0.01°. For a distortion forecast, the transformation is worth modelling; the strength of the weld metal hardly matters.</p>
+      </article>
+      <article class="field is-data">
+        <h3>Residual stress</h3>
+        <p class="field-text">In the weld zone the residual stress is set by the strength of the transformed steel. Here the weld metal has the composition of the plate, so its hardness, and the 763&nbsp;MPa, are an upper estimate. With the real filler metal and its certificate, the stress near the weld is likely lower.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The whole story</p>
+    <h2 class="title">The phase change and the harder weld zone, in two minutes.</h2>
+    <video class="promo-video" controls preload="none" playsinline poster="/images/weld/weld-phase-reel-poster.jpg" width="1280" height="720">
+      <source src="/images/weld/weld-phase-reel-720.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="block" id="inputs">
+  <div class="wrap">
+    <p class="eyebrow">Inputs and where they come from</p>
+    <h2 class="title">Chapter 3, plus what chapter 2 found.</h2>
+    <p class="lead mor-lead">Temperatures, steel curves, the melt and the free plate are those of <a href="/weld-residual-stress/#inputs">chapter 3</a>. New are the phases and the hardness of every point, and how they enter the stress model:</p>
+    <ol class="lineage">
+      <li class="is-source">
+        <div class="lineage-doc"><span class="lineage-kind mono">source</span><strong>Phases and hardness</strong></div>
+        <ul class="lineage-data mono"><li>every node, from chapter 2</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Where and when the steel transforms on cooling, and how hard it ends up</div>
+      </li>
+      <li class="is-standard">
+        <div class="lineage-doc"><span class="lineage-kind mono">standard</span><strong>Volume of the phases</strong></div>
+        <ul class="lineage-data mono"><li>ferritic and austenitic expansion lines, extrapolated</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> The steel shrinks as it becomes austenite and expands again as it transforms back</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Products of the transformation</strong></div>
+        <ul class="lineage-data mono"><li>all on the ferritic line</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Bainite and martensite with the volume of ferrite; no extra martensite expansion</div>
+      </li>
+      <li class="is-source">
+        <div class="lineage-doc"><span class="lineage-kind mono">source</span><strong>Yield from hardness</strong></div>
+        <ul class="lineage-data mono"><li>literature correlation, linear in HV</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> The transformed share gets the yield of its hardness: up to 763 MPa, 2.2 × the plate</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Weld metal</strong></div>
+        <ul class="lineage-data mono"><li>composition of the plate</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> No separate filler metal: the hardness, and so the yield, in the weld is an upper estimate</div>
+      </li>
+      <li class="is-assumed">
+        <div class="lineage-doc"><span class="lineage-kind mono">assumed</span><strong>Left out</strong></div>
+        <ul class="lineage-data mono"><li>transformation plasticity · annealing</li></ul>
+        <div class="lineage-model"><span aria-hidden="true">→</span> Strain from the transformation under stress, and softening of hot strained steel, are not modelled</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap evidence-grid">
+    <div>
+      <p class="eyebrow">The evidence</p>
+      <h2 class="title">The switch checked on one element first.</h2>
+      <p class="lead">Before the plate, one element is heated, transformed and cooled: free, it must follow the steel curve; held, it must carry exactly the yield it was given. Then the same checks as in chapter 3. The fusion-zone point changes by 6–9&nbsp;% between the two grids: it sits on a steep gradient, so read its value to about 10&nbsp;%.</p>
+    </div>
+    <article class="dossier">
+      <div class="dossier-head mono"><span>Checks</span><span>Phase change, harder zone</span></div>
+      <ul class="evidence-list">
+        <li><span>One element heated, transformed and cooled: free strain at 20 °C</span><strong class="mono">equals the steel curve, no jump at the switch</strong></li>
+        <li><span>Held bar at 20 °C after the switch</span><strong class="mono">1030 MPa = the yield it was given</strong></li>
+        <li><span>No outside load: forces and moments in every section</span><strong class="mono">balance to ≤ 0.1 %</strong></li>
+        <li><span>Locked-in force against a hand estimate</span><strong class="mono">189 vs 202 kN (-6 %)</strong></li>
+        <li><span>Shrinkage across the weld (upper bound)</span><strong class="mono">0.16 ≤ 0.30 mm</strong></li>
+        <li><span>Grid 2 mm → 1 mm, whole plate</span><strong class="mono">≤ 1.5 % (force, angle, shrinkage)</strong></li>
+        <li><span>Grid 2 mm → 1 mm, fusion-zone point</span><strong class="mono">6 % (harder zone), 9 % (base yield): steep gradient</strong></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="note assumptions">Assumptions: as in chapter 3 (nominal yield strength of the plate, free plate, the joint joined from the start, the temperatures of chapter 1), plus: phases and hardness from chapter 2, the volume of the phases from the standard's expansion lines, all transformation products with the volume of ferrite. The yield of the transformed steel comes from its hardness by a literature correlation; the weld metal has the composition of the plate, which makes the weld-zone values an upper estimate. Not modelled: transformation plasticity and the softening of hot strained steel. Stress values next to the start and end of the weld are extrapolated and not assessed. 1 mm grid, 7800 quadratic elements; 1255 of them transform, each switching to its own cooling material.</p>
+  </div>
+</section>
+
+<section class="block chapter-next">
+  <div class="wrap">
+    <a class="chapter-card" href="/process-simulation/">
+      <span class="label">All 4 chapters</span>
+      <strong>Process simulation: from weld parameters to hardness, residual stress and distortion.</strong>
+      <span class="chapter-text">Weld thermal, microstructure, residual stress and the phase change on one page, with what comes next.</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
+      <h2>Need to know what your weld does to the stress and the shape? Send us your welding procedure.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
+    </div>
+    <a class="button" href="/contact/">Become a pilot partner</a>
+  </div>
+</section>
+
+
+<script>
+(function () {
+  var P = [{"y":0,"zone":"fusion zone","hv":308,"fy":763,"sx":[376,369,720]},{"y":6,"zone":"coarse-grain HAZ","hv":285,"fy":700,"sx":[394,385,654]},{"y":7,"zone":"fine-grain HAZ","hv":230,"fy":547,"sx":[406,403,591]},{"y":8,"zone":"intercritical HAZ","hv":196,"fy":454,"sx":[401,393,503]},{"y":10,"zone":"base metal","hv":160,"fy":355,"sx":[398,402,408]}];
+  var ns = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return document.getElementById(id); };
+  var svg = $('ph-paths'), L = 72, R = 650, B = 396, T = 16, X1 = 1500, YL = 450, YH = 850;
+  var px = function (x) { return L + Math.min(Math.max(x, 0), X1) / X1 * (R - L); };
+  var py = function (y) { return B - (Math.max(Math.min(y, YH), -YL) + YL) / (YH + YL) * (B - T); };
+  function el(name, attrs, text, before) {
+    var n = document.createElementNS(ns, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text) n.textContent = text;
+    if (before) svg.insertBefore(n, before); else svg.appendChild(n);
+    return n;
+  }
+  [-400, -200, 0, 200, 400, 600, 800].forEach(function (v) {
+    el('line', { x1: L, x2: R, y1: py(v), y2: py(v), class: 'grid' });
+    el('text', { x: L - 10, y: py(v) + 4, 'text-anchor': 'end' }, (v > 0 ? '+' : '') + v);
+  });
+  el('text', { x: L - 10, y: T - 2, 'text-anchor': 'end' }, 'MPa');
+  [0, 300, 600, 900, 1200, 1500].forEach(function (v) { el('text', { x: px(v), y: B + 24, 'text-anchor': 'middle' }, v === 1500 ? '1500 °C' : String(v)); });
+  el('text', { x: px(1120), y: py(150), class: 'ps-ref-label' }, '↑ tension');
+  el('text', { x: px(1120), y: py(-150) + 12, class: 'ps-ref-label' }, '↓ compression');
+  var nowLine = el('line', { y1: T, y2: B, class: 'ps-now-line' });
+  var refs = [], curves = [], dots = [], marks = [];
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ph-table tbody tr'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#ph-model .tab'));
+  var slider = $('ph-step'), play = $('ph-play'), D = null, run = 'harder', timer = null;
+  var RUN_IX = { thermal: 0, transf: 1, harder: 2 };
+
+  function what(d, s) {
+    var t = d.t[s], T1 = d.T[0][s], peak = 0, ip = 0;
+    for (var j = 0; j <= s; j++) if (d.T[0][j] > peak) { peak = d.T[0][j]; ip = j; }
+    if (t < 11) return 'The arc approaches the section. The plate is cold and free of stress.';
+    if (s <= ip || T1 > 900) return 'Heating as in chapter 3: compression until the falling yield strength caps it; above about 900 °C the steel is soft and carries almost no stress.';
+    if (T1 > 500) return 'Cooling: the steel shrinks and is held back, so it goes into tension. It is still austenite, not yet transformed.';
+    if (T1 > 380 && run !== 'thermal') return 'Around 500–400 °C the fusion zone turns into bainite and expands: its tension drops for a moment.';
+    if (T1 > 380) return 'Without the volume change the tension just keeps climbing with the returning yield strength.';
+    if (s < d.t.length - 1) return run === 'harder' ? 'The transformed steel is stronger: the tension keeps climbing past the plate\'s yield strength.' : 'The tension climbs back to the plate\'s yield strength.';
+    return run === 'harder' ? 'At room temperature each point near the weld holds tension up to its own yield strength: almost twice the plate\'s in the fusion zone.' : 'At room temperature the points near the weld are back at about the yield strength of the plate.';
+  }
+  function fmt(t) { return (t < 100 ? t.toFixed(1) : Math.round(t)) + ' s'; }
+  function show() {
+    if (!D) return;
+    var d = D.runs[run], s = +slider.value;
+    $('ph-t-v').textContent = fmt(d.t[s]);
+    $('ph-what').textContent = what(d, s);
+    $('ph-angle').textContent = d.angle[s].toFixed(2) + '°';
+    P.forEach(function (q, k) {
+      var pts = [];
+      for (var j = 0; j <= s; j++) pts.push(px(d.T[k][j]).toFixed(1) + ',' + py(d.sx[k][j]).toFixed(1));
+      curves[k].setAttribute('points', pts.join(' '));
+      dots[k].setAttribute('cx', px(d.T[k][s])); dots[k].setAttribute('cy', py(d.sx[k][s]));
+      var r = rows[k], Tn = d.T[k][s];
+      r.querySelector('.ph-temp').textContent = (Tn >= 1500 ? '≥ 1500' : Math.round(Tn)) + ' °C';
+      r.querySelector('.ph-sx').textContent = Math.round(d.sx[k][s]) + ' MPa';
+      r.querySelector('.ph-end').textContent = q.sx[RUN_IX[run]] + ' MPa';
+    });
+    var T1 = d.T[0][s];
+    nowLine.setAttribute('x1', px(T1)); nowLine.setAttribute('x2', px(T1));
+    nowLine.style.display = s === d.t.length - 1 ? 'none' : '';
+  }
+  function setRun(name) {
+    var t = D ? D.runs[run].t[+slider.value] : 0;
+    run = name;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-run') === name ? 'true' : 'false'); });
+    if (!D) return;
+    var d = D.runs[run], s = 0;
+    while (s < d.t.length - 1 && d.t[s + 1] <= t) s++;
+    slider.max = d.t.length - 1; slider.value = s;
+    refs.forEach(function (n) { n.style.display = run === 'thermal' ? 'none' : ''; });
+    marks.forEach(function (n) { n.style.display = run === 'harder' ? '' : 'none'; });
+    show();
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
+  play.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (+slider.value >= +slider.max) slider.value = slider.min;
+    play.textContent = 'Pause';
+    timer = setInterval(function () {
+      if (+slider.value >= +slider.max) { stop(); return; }
+      slider.value = +slider.value + 1; show();
+    }, 90);
+  });
+  slider.addEventListener('input', function () { stop(); show(); });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setRun(b.getAttribute('data-run')); }); });
+  fetch('/assets/data/weld-phase.json').then(function (r) { return r.json(); }).then(function (d) {
+    D = d;
+    var up = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(q.fy).toFixed(1); });
+    var dn = d.yield.map(function (q) { return px(q.T).toFixed(1) + ',' + py(-q.fy).toFixed(1); });
+    el('polygon', { points: up.concat(dn.slice().reverse()).join(' '), class: 'ps-band' }, null, nowLine);
+    el('polyline', { points: up.join(' '), class: 'ps-ref', fill: 'none' });
+    el('polyline', { points: dn.join(' '), class: 'ps-ref', fill: 'none' });
+    el('text', { x: px(140), y: py(-400) + 12, class: 'ps-ref-label' }, '± yield strength of the plate');
+    var th = d.runs.thermal;
+    P.forEach(function (q, k) {
+      var pts = th.T[k].map(function (v, j) { return px(v).toFixed(1) + ',' + py(th.sx[k][j]).toFixed(1); });
+      refs.push(el('polyline', { points: pts.join(' '), class: 'ps-probe', fill: 'none',
+        style: 'stroke:var(--p' + (k + 1) + ');stroke-width:1.2;stroke-dasharray:3 4;opacity:.55' }));
+    });
+    P.forEach(function (q, k) {
+      if (q.fy <= 355.0) return;
+      marks.push(el('line', { x1: L - 2, x2: L + 26, y1: py(q.fy), y2: py(q.fy), style: 'stroke:var(--p' + (k + 1) + ');stroke-width:3;stroke-linecap:round' }));
+    });
+    P.forEach(function (q, k) { curves.push(el('polyline', { class: 'ps-probe', fill: 'none', style: 'stroke:var(--p' + (k + 1) + ')' })); });
+    P.forEach(function (q, k) { dots.push(el('circle', { r: 6, class: 'ps-probe-dot', style: 'fill:var(--p' + (k + 1) + ')' })); });
+    slider.min = 0; slider.max = d.runs[run].t.length - 1; slider.value = slider.max;
+    setRun(run);
+  });
+})();
+</script>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span class="foot-brand"><svg class="foot-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+Dr.-Ing. Daniel M. Kraetschmer · SPDM Technologies</span>
+      <ul>
+        
+        <li><a href="https://github.com/DanielKraetschmer" rel="noopener">GitHub</a></li>
+        
+        <li><a href="https://x.com/krae_dan" rel="noopener">X</a></li>
+        
+        <li><a href="mailto:daniel.kraetschmer@spdm-tech.de">Email</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <p class="foot-status">SPDM Tech is in its build-up phase. The results shown come from our own demonstration parts and public data. <a href="/about/#where-we-are">Where we are</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle'), meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      function show() { btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
+      show();
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        meta.setAttribute('content', light ? '#f4f5f7' : '#0a0d12');
+        try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
+</body>
+</html>
