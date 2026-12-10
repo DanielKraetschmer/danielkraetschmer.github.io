@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0d12" />
+  <script>
+    /* Dark is the default; light only when the visitor chose it with the header toggle. */
+    try { if (localStorage.getItem('theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f5f7'); } } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/images/logo/spdm-tech-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/spdm-tech-favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/logo/spdm-tech-icon-180.png">
+  <link href="/assets/css/site.css" rel="stylesheet">
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Board in its Housing | SPDM Technologies</title>
+<meta name="generator" content="Jekyll v4.3.4" />
+<meta property="og:title" content="Board in its Housing" />
+<meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The board, its three hottest parts and a moulded plastic housing as coupled reduced models. How much hotter each part runs in the closed box, and where the heat goes." />
+<meta name="twitter:description" property="og:description" content="The board, its three hottest parts and a moulded plastic housing as coupled reduced models. How much hotter each part runs in the closed box, and where the heat goes." />
+<link rel="canonical" href="https://www.spdm-tech.de/board-in-housing/" />
+<meta property="og:url" content="https://www.spdm-tech.de/board-in-housing/" />
+<meta property="og:site_name" content="SPDM Technologies" />
+<meta property="og:image" content="https://www.spdm-tech.de/images/coupled/housing-promo-poster.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.spdm-tech.de/images/coupled/housing-promo-poster.jpg" />
+<meta name="twitter:title" content="Board in its Housing" />
+<meta name="twitter:site" content="@krae_dan" />
+<meta name="twitter:creator" content="@krae_dan" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"The board, its three hottest parts and a moulded plastic housing as coupled reduced models. How much hotter each part runs in the closed box, and where the heat goes.","headline":"Board in its Housing","image":"https://www.spdm-tech.de/images/coupled/housing-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/board-in-housing/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand lockup" href="/" aria-label="SPDM Tech, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+<span class="word"><b>SPDM</b> <i>Tech</i></span></a>
+      <nav class="site-nav" aria-label="Main">
+        
+        <ul>
+          
+          <li><a href="/">Home</a></li>
+          
+          <li><a href="/capabilities/" aria-current="true">Capabilities</a></li>
+          
+          <li><a href="/team/">Team</a></li>
+          
+          <li><a href="/about/">About</a></li>
+          
+          <li><a href="/contact/">Contact</a></li>
+          
+          <li><a href="/impressum/">Impressum</a></li>
+          
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode" title="Switch between dark and light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+
+
+
+<nav class="chapter-bar" aria-label="Chapters of Electronics thermal">
+  <div class="wrap">
+    <a class="chapter-home" href="/electronics-thermal/">Electronics thermal</a>
+    <ol>
+      <li><a href="/pcb-thermal/"><span class="mono">1</span> Board model</a></li>
+      <li><a href="/model-order-reduction/"><span class="mono">2</span> Reduced model</a></li>
+      <li><a href="/component-models/"><span class="mono">3</span> Coupled components</a></li>
+      <li><a href="/board-in-housing/" aria-current="page"><span class="mono">4</span> Board in its housing</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chapter 4 · Board in its housing</p>
+      <h1>Close the box.</h1>
+      <p class="lead">The same board with its three hottest parts as reduced models, inside a moulded plastic housing. The housing is the fifth block, the air inside one more node: 529&#8239;193 unknowns become 570, within 0.002&nbsp;K of the full models.</p>
+      <a class="button" href="/contact/">Talk to us</a>
+    </div>
+    <figure class="board-figure cm-hero">
+      <div class="cm-frame"><img src="/images/coupled/hc-box-820.webp" srcset="/images/coupled/hc-box-480.webp 480w, /images/coupled/hc-box-820.webp 820w" sizes="(max-width: 960px) 100vw, 560px" alt="The board with its terminal blocks in the base of the plastic housing, the lid lifted above it" width="820" height="860" decoding="async">
+</div>
+      <figcaption>The housing from its CAD model: base and lid in PC/ABS, the board on four screws. 65.4 × 64.4 × 24.6&nbsp;mm, 56.3&nbsp;cm³ of air inside.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block key-figures-block">
+  <div class="wrap">
+    <ul class="credentials">
+      <li><strong>529&#8239;193 → 570</strong><span>Unknowns: board, three packages, housing and inside air</span></li>
+      <li><strong>+12.9&nbsp;K</strong><span>The regulator U3 in the closed box against the open board (66.8 vs. 53.9&nbsp;K)</span></li>
+      <li><strong>3.99&nbsp;K</strong><span>Mean rise of the housing's outside; the hand check P/hA gives the same</span></li>
+      <li><strong>0.002&nbsp;K</strong><span>Largest junction difference to the full models during the heat-up</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The result · steady state</p>
+    <h2 class="title">Every part runs 10 to 13&nbsp;K hotter than on the open board.</h2>
+    <figure class="cm-figure hc-wide">
+      <div class="cm-frame"><img src="/images/coupled/hc-inside-1740.webp" srcset="/images/coupled/hc-inside-800.webp 800w, /images/coupled/hc-inside-1740.webp 1740w" sizes="(max-width: 960px) 100vw, 1200px" alt="Temperature rise on the board in the closed box, steady state, with U3, D1 and U1 marked, and bars comparing each part in the box with the open board" width="1740" height="750" decoding="async">
+</div>
+      <figcaption>Inside the box, lid removed for the view. Inside air 10.2&nbsp;K, ceiling 6.5&nbsp;K, floor 5.9&nbsp;K. Temperatures are rises above the room.</figcaption>
+    </figure>
+
+    <div class="cm-result hc-row">
+      <div>
+        <p class="label">The operating case</p>
+        <p class="meaning">The board runs from its 12&nbsp;V supply: a bridge rectifier, a linear 5&nbsp;V regulator, the microcontroller and the outputs. 746&nbsp;mW of heat in all, most of it in three parts:</p>
+        <dl class="mor-times cm-steady hc-power">
+          <dt>U3 · 5 V regulator</dt><dd class="mono">465 mW</dd>
+          <dt>D1 · bridge rectifier</dt><dd class="mono">141 mW</dd>
+          <dt>U1 · microcontroller</dt><dd class="mono">75 mW</dd>
+        </dl>
+        <p class="meaning small">An assumed case, chosen to show the method: supply voltage, currents and package details are labelled assumptions, not measurements of a real board. The open board is the same model without the housing.</p>
+      </div>
+      <figure class="cm-figure">
+        <div class="cm-frame"><img src="/images/coupled/hc-heatup-790.webp" srcset="/images/coupled/hc-heatup-480.webp 480w, /images/coupled/hc-heatup-790.webp 790w" sizes="(max-width: 960px) 100vw, 640px" alt="Junction temperature rise over time on a log scale, in the box and on the open board: the curves part after about 30 seconds" width="790" height="545" loading="lazy" decoding="async">
+</div>
+        <figcaption>Heat-up on a logarithmic time axis: solid in the box, dashed on the open board, dotted the air inside. For the first half minute the box hardly matters; then it holds the heat back. Steady state after about 3000&nbsp;s.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Outside and heat paths</p>
+    <h2 class="title">Outside, the box warms by 4&nbsp;K on average, most in the middle of the lid.</h2>
+    <div class="two hc-two">
+      <figure class="cm-figure">
+        <div class="cm-frame"><img src="/images/coupled/hc-outside-1120.webp" srcset="/images/coupled/hc-outside-480.webp 480w, /images/coupled/hc-outside-1120.webp 1120w" sizes="(max-width: 960px) 100vw, 600px" alt="Temperature rise on the outside of the closed housing: the lid centre is warmest" width="1120" height="680" loading="lazy" decoding="async">
+</div>
+        <figcaption>The warmest point on the lid is its centre, not the spot above the regulator: the inside air and the ceiling spread the heat out. 7.8&nbsp;K at most, on a snap hook seen through its window. Own scale, 0–8&nbsp;K.</figcaption>
+      </figure>
+      <figure class="cm-figure">
+        <div class="cm-frame"><img src="/images/coupled/hc-paths-1660.webp" srcset="/images/coupled/hc-paths-800.webp 800w, /images/coupled/hc-paths-1660.webp 1660w" sizes="(max-width: 960px) 100vw, 600px" alt="Heat paths from the parts into the board and through the air, ceiling, floor and screws to the housing outside" width="1660" height="740" loading="lazy" decoding="async">
+</div>
+        <figcaption>The board gives off half its heat from the top and half from the bottom: 350&nbsp;mW from the top and edges, 321&nbsp;mW from the bottom, only 32&nbsp;mW (4&nbsp;%) through the four screws.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="title">The housing becomes a block with ports.</h2>
+    <p class="lead mor-lead">The housing is meshed from its CAD model (42&#8239;000 nodes) and reduced on its own, like the board and the packages in <a href="/component-models/">chapter 3</a>. Its ports are the surfaces where it exchanges heat with the board, the air inside and the room.</p>
+    <figure class="cm-figure hc-wide">
+      <div class="cm-frame"><img src="/images/coupled/hc-ports-1480.webp" srcset="/images/coupled/hc-ports-800.webp 800w, /images/coupled/hc-ports-1480.webp 1480w" sizes="(max-width: 960px) 100vw, 1200px" alt="Mesh of the housing base from above and the lid from below, with the port surfaces coloured: the floor, the ceiling and the inside walls" width="1480" height="600" loading="lazy" decoding="async">
+</div>
+      <figcaption>The floor sees the board's bottom, the ceiling its top and the package bodies (radiation, 5&nbsp;W/m²K linearised); all inside faces give heat to the air node (convection 4&nbsp;W/m²K); the four standoffs touch the screws; the outside gives heat to the room (12&nbsp;W/m²K). Film values assumed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap evidence-grid">
+    <div>
+      <p class="eyebrow">The evidence</p>
+      <h2 class="title">How the results were checked.</h2>
+      <p class="lead">Each block is checked on its own, then the coupled reduced model against the full models coupled through the same ports.</p>
+    </div>
+    <article class="dossier">
+      <div class="dossier-head mono"><span>Checks</span><span>Board, packages and housing</span></div>
+      <ul class="evidence-list">
+        <li><span>Housing model against the full finite-element model</span><strong class="mono">K and C identical to 6·10⁻⁷</strong></li>
+        <li><span>Energy balance, steady state</span><strong class="mono">746 mW in, 746.0 mW out</strong></li>
+        <li><span>Hand check, outside mean: P / hA</span><strong class="mono">3.99 K</strong></li>
+        <li><span>Steady state, coupled</span><strong class="mono">2·10⁻⁶ K against the full models</strong></li>
+        <li><span>Heat-up, 10&nbsp;ms to 5000&nbsp;s</span><strong class="mono">≤ 0.09 K whole field, junctions ≤ 0.002 K</strong></li>
+        <li><span>Heat-up, same time steps</span><strong class="mono">full models 76 s, reduced 71 ms</strong></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">The whole story</p>
+    <h2 class="title">The board in its housing, in 102 seconds.</h2>
+    <video class="promo-video" controls preload="none" playsinline poster="/images/coupled/housing-promo-poster.jpg" width="1280" height="720">
+      <source src="/images/coupled/housing-promo-720.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="note assumptions">Assumptions: the operating case above (12&nbsp;V supply, 746&nbsp;mW); typical package outlines and materials, not from the parts' datasheets; PC/ABS with typical values; base and lid joined without a gap; wire holes and USB opening taken as closed; the film coefficients inside and outside as stated, the same room temperature everywhere. The model is linear: rises scale with power. Not done: a mesh check of the housing model and a measurement. Times measured on the same machine.</p>
+  </div>
+</section>
+
+<section class="block chapter-next">
+  <div class="wrap">
+    <a class="chapter-card" href="/electronics-thermal/">
+      <span class="label">All 4 chapters</span>
+      <strong>Electronics thermal: from Gerber files to a fast thermal model.</strong>
+      <span class="chapter-text">Board model, reduced model, coupled components and the board in its housing on one page, with what comes next.</span>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <p class="eyebrow cta-eyebrow">Pilot partners wanted</p>
+      <h2>Have a device that runs warm in its housing? Send us its data.</h2>
+      <p class="cta-text">SPDM Tech is in its build-up phase. As one of the first pilot partners, you bring one real question, from a circuit board, a drawing or a simulation process, and get an answer that is checked and reviewed by engineering experts.</p>
+    </div>
+    <a class="button" href="/contact/">Become a pilot partner</a>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span class="foot-brand"><svg class="foot-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="m-s" d="M8 26 19 37 40 12" stroke-width="4.5" stroke-linejoin="round"/><circle class="m-f" cx="8" cy="26" r="5"/><circle class="m-f" cx="19" cy="37" r="5"/><circle class="a-f" cx="40" cy="12" r="7"/></svg>
+Dr.-Ing. Daniel M. Kraetschmer · SPDM Technologies</span>
+      <ul>
+        
+        <li><a href="https://github.com/DanielKraetschmer" rel="noopener">GitHub</a></li>
+        
+        <li><a href="https://x.com/krae_dan" rel="noopener">X</a></li>
+        
+        <li><a href="mailto:daniel.kraetschmer@spdm-tech.de">Email</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <p class="foot-status">SPDM Tech is in its build-up phase. The results shown come from our own demonstration parts and public data. <a href="/about/#where-we-are">Where we are</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle'), meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn) return;
+      function show() { btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
+      show();
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+        meta.setAttribute('content', light ? '#f4f5f7' : '#0a0d12');
+        try { if (light) localStorage.setItem('theme', 'light'); else localStorage.removeItem('theme'); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
+</body>
+</html>

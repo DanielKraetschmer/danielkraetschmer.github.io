@@ -19,8 +19,8 @@
 <meta property="og:title" content="Electronics Thermal" />
 <meta name="author" content="Dr.-Ing. Daniel M. Krätschmer" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
-<meta name="twitter:description" property="og:description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters." />
+<meta name="description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it and placed in its housing, in four chapters." />
+<meta name="twitter:description" property="og:description" content="From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it and placed in its housing, in four chapters." />
 <link rel="canonical" href="https://www.spdm-tech.de/electronics-thermal/" />
 <meta property="og:url" content="https://www.spdm-tech.de/electronics-thermal/" />
 <meta property="og:site_name" content="SPDM Technologies" />
@@ -32,7 +32,7 @@
 <meta name="twitter:site" content="@krae_dan" />
 <meta name="twitter:creator" content="@krae_dan" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it, in three chapters.","headline":"Electronics Thermal","image":"https://www.spdm-tech.de/images/pcb/pcb-thermal-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/electronics-thermal/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Dr.-Ing. Daniel M. Krätschmer"},"description":"From Gerber files to a fast thermal model. A checked board model, reduced to milliseconds and coupled with the components on it and placed in its housing, in four chapters.","headline":"Electronics Thermal","image":"https://www.spdm-tech.de/images/pcb/pcb-thermal-promo-poster.jpg","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://www.spdm-tech.de/images/logo/spdm-tech-icon-180.png"},"name":"Dr.-Ing. Daniel M. Krätschmer"},"url":"https://www.spdm-tech.de/electronics-thermal/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -104,8 +104,8 @@
 
 <section class="block">
   <div class="wrap">
-    <p class="eyebrow">Three chapters</p>
-    <h2 class="title">One model, taken three steps further.</h2>
+    <p class="eyebrow">Four chapters</p>
+    <h2 class="title">One model, taken four steps further.</h2>
     <ol class="el-chain">
       <li>
         <a class="el-media" href="/pcb-thermal/" tabindex="-1" aria-hidden="true">
@@ -148,11 +148,23 @@
           <p class="cap-figure"><strong>105.0&nbsp;K/W</strong><span>Junction to air, 357 unknowns for package and board</span></p>
         </div>
       </li>
+      <li>
+        <a class="el-media el-fit" href="/board-in-housing/" tabindex="-1" aria-hidden="true">
+          <img src="/images/coupled/hc-box-820.webp" srcset="/images/coupled/hc-box-480.webp 480w, /images/coupled/hc-box-820.webp 820w" sizes="(max-width: 960px) 90vw, 300px" alt="" width="820" height="860" loading="lazy" decoding="async">
+
+        </a>
+        <div class="el-body">
+          <p class="label">Chapter 4 · Board in its housing</p>
+          <h3><a href="/board-in-housing/">Close the box.</a></h3>
+          <p>Three packages, the board and its plastic housing as coupled reduced models. How much hotter each part runs, and where the heat goes.</p>
+          <p class="cap-figure"><strong>+12.9&nbsp;K</strong><span>For the regulator in the closed box, 570 unknowns for board, packages and housing</span></p>
+        </div>
+      </li>
       <li class="is-next">
         <div class="el-body">
           <p class="label">Next · not shown yet</p>
-          <h3>Several components, heat sinks, housing.</h3>
-          <p>More components, heat sinks and the housing as further blocks; the reduced board in the system simulation.</p>
+          <h3>Heat sinks, system simulation.</h3>
+          <p>Heat sinks and forced air as further blocks; the reduced board in the system simulation.</p>
         </div>
       </li>
     </ol>
@@ -202,6 +214,8 @@
         <li><span>2 · Reduced board, heat-up and pulses</span><strong class="mono">≤ 0.003 K, whole board</strong></li>
         <li><span>3 · Package model against the full finite-element model</span><strong class="mono">K and C identical to 3·10⁻⁸</strong></li>
         <li><span>3 · Coupled reduced models against the full ones</span><strong class="mono">≤ 0.054 K, package and board</strong></li>
+        <li><span>4 · Energy balance, board in its housing</span><strong class="mono">746 mW in, 746.0 mW out</strong></li>
+        <li><span>4 · Board, packages and housing against the full models</span><strong class="mono">≤ 0.002 K at the junctions</strong></li>
       </ul>
     </article>
   </div>
